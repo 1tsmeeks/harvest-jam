@@ -4,11 +4,12 @@
 [ext_resource type="Script" uid="uid://j8gxouww2jus" path="res://main/main.gd" id="1_xwkvk"]
 [ext_resource type="Script" uid="uid://b1xmw6e3nw0cy" path="res://main/board.gd" id="2_c651c"]
 [ext_resource type="Script" uid="uid://by70qxpqmuyg" path="res://main/ui.gd" id="3_c651c"]
+[ext_resource type="PackedScene" uid="uid://p7p72lnsgx33" path="res://main/slotmachinething.tscn" id="5_3wy1v"]
 
-[node name="main" type="Node2D" unique_id=1581299732]
+[node name="Main" type="Node2D" unique_id=1581299732]
 script = ExtResource("1_xwkvk")
 
-[node name="background" type="Control" parent="." unique_id=1859438189]
+[node name="Background" type="Control" parent="." unique_id=1859438189]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -18,61 +19,111 @@ offset_bottom = 360.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="ColorRect" type="ColorRect" parent="background" unique_id=1316801620]
+[node name="ColorRect" type="ColorRect" parent="Background" unique_id=1316801620]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-color = Color(0, 0, 0, 1)
-
-[node name="roundmanager" type="Node" parent="." unique_id=5284092]
+color = Color(0.21568628, 0.16470589, 0.22352941, 1)
 
 [node name="Board" type="Node2D" parent="." unique_id=1944912983]
-position = Vector2(217, 56)
+position = Vector2(237, 68)
 script = ExtResource("2_c651c")
 metadata/_edit_group_ = true
 
-[node name="boardcells" type="Sprite2D" parent="Board" unique_id=1896345767]
+[node name="BoardCells" type="Sprite2D" parent="Board" unique_id=1896345767]
 texture_repeat = 2
 texture = ExtResource("1_53q0u")
 centered = false
+offset = Vector2(-16, -24)
 region_enabled = true
-region_rect = Rect2(0, 0, 192, 240)
+region_rect = Rect2(0, 0, 192, 192)
 
-[node name="border" type="Line2D" parent="Board" unique_id=1362125064]
-points = PackedVector2Array(64, 0)
+[node name="Border" type="Line2D" parent="Board" unique_id=1362125064]
+points = PackedVector2Array(177, -25, -17, -25, -17, 169, 177, 169)
 closed = true
-width = 1.0
+width = 2.0
 
-[node name="cardcontainer" type="Node2D" parent="Board" unique_id=694402371]
+[node name="CardContainer" type="Node2D" parent="Board" unique_id=694402371]
 
-[node name="ui" type="Control" parent="." unique_id=722787119]
+[node name="CardStacks" type="Node2D" parent="Board" unique_id=36704719]
+
+[node name="CurrentCards" type="Sprite2D" parent="Board/CardStacks" unique_id=1583475656]
+position = Vector2(-39, 31)
+texture = ExtResource("1_53q0u")
+
+[node name="ExhaustCards" type="Sprite2D" parent="Board/CardStacks" unique_id=1680556777]
+position = Vector2(202, 140)
+texture = ExtResource("1_53q0u")
+
+[node name="MultiplierCards" type="Sprite2D" parent="Board/CardStacks" unique_id=163818914]
+position = Vector2(202, 86)
+texture = ExtResource("1_53q0u")
+
+[node name="BustCards" type="Sprite2D" parent="Board/CardStacks" unique_id=406526526]
+position = Vector2(202, 27)
+texture = ExtResource("1_53q0u")
+
+[node name="UI" type="Control" parent="." unique_id=722787119]
 layout_mode = 3
 anchors_preset = 0
-offset_right = 40.0
-offset_bottom = 40.0
+offset_right = 638.0
+offset_bottom = 362.0
 script = ExtResource("3_c651c")
 
-[node name="slotmachinething" type="Control" parent="ui" unique_id=1663450607]
+[node name="CurrentBalanceLabel" type="Label" parent="UI" unique_id=1265939459]
+layout_mode = 0
+offset_left = 46.0
+offset_top = 283.0
+offset_right = 86.0
+offset_bottom = 306.0
+
+[node name="WallShop" type="HBoxContainer" parent="UI" unique_id=40308361]
 layout_mode = 1
-anchor_left = 14.025
-anchor_top = 1.35
-anchor_right = 14.025
-anchor_bottom = 1.35
-offset_right = 40.0
-offset_bottom = 40.0
+anchors_preset = -1
+anchor_left = 0.05956113
+anchor_top = 0.2320442
+anchor_right = 0.22126646
+anchor_bottom = 0.45287302
+offset_right = -0.16799927
+offset_bottom = 0.05996704
 metadata/_edit_use_anchors_ = true
 
-[node name="standlever" type="TextureButton" parent="ui/slotmachinething" unique_id=1511105766]
+[node name="TextureRect" type="TextureRect" parent="UI/WallShop" unique_id=470253289]
+layout_mode = 2
+
+[node name="WallShop" type="VBoxContainer" parent="UI/WallShop" unique_id=1990738813]
+layout_mode = 2
+
+[node name="HSplitContainer" type="HSplitContainer" parent="UI/WallShop/WallShop" unique_id=200495797]
+layout_mode = 2
+
+[node name="HSpinBox" type="SpinBox" parent="UI/WallShop/WallShop/HSplitContainer" unique_id=31425304]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="UI/WallShop/WallShop/HSplitContainer" unique_id=1474791426]
+layout_mode = 2
+
+[node name="HSplitContainer2" type="HSplitContainer" parent="UI/WallShop/WallShop" unique_id=1206439613]
+layout_mode = 2
+
+[node name="VSpinBox" type="SpinBox" parent="UI/WallShop/WallShop/HSplitContainer2" unique_id=1818780902]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="UI/WallShop/WallShop/HSplitContainer2" unique_id=986827236]
+layout_mode = 2
+
+[node name="Blind" type="Label" parent="UI" unique_id=869859657]
 layout_mode = 0
 offset_right = 40.0
-offset_bottom = 40.0
+offset_bottom = 23.0
 
-[node name="slotmachinevalues" type="Polygon2D" parent="ui/slotmachinething" unique_id=784547884]
-
-[node name="TextureRect" type="TextureRect" parent="ui/slotmachinething" unique_id=640709826]
-layout_mode = 0
-offset_right = 40.0
-offset_bottom = 40.0
+[node name="slotmachinething" parent="UI" unique_id=1791308503 node_paths=PackedStringArray("board") instance=ExtResource("5_3wy1v")]
+layout_mode = 1
+anchor_left = 14.871473
+anchor_top = 1.5
+anchor_right = 14.96366
+anchor_bottom = 1.7611111
+board = NodePath("../../Board")

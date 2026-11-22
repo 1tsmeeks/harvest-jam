@@ -7,13 +7,22 @@ var blind: int
 var lockedrowcolumn: Array[Array]
 # Called when the node enters the scene tree for the first time.
 func _ready():
-	pass # Replace with function body.
+	newGame()
+
+func newGame():
+	currentBalance = 0
+	maxBalance = 0
+	rolls = 0
+	blind = 0
+	lockedrowcolumn.clear()
+	get_node("Board").initBoard()
+
 
 func calulateEarnings() -> int: 
 	var totalEarnings: int = 0
 	var multiplier: int = 1
 	var newEarnings: int = 0
-	var board : Board = get_node("Board")
+	var board: Board = get_node("Board")
 	for i in range(rolls):
 		var row : int = randi_range(0,board.boardDimenstions.x)
 		var column : int  = randi_range(0,board.boardDimenstions.y)

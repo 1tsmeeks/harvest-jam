@@ -1,0 +1,70 @@
+[gd_scene format=3 uid="uid://p7p72lnsgx33"]
+
+[ext_resource type="Script" uid="uid://cruvv3f81j161" path="res://main/slotmachinething.gd" id="1_mtswj"]
+[ext_resource type="Texture2D" uid="uid://cupk4da4wij73" path="res://main/UI/SlotMachineLever.png" id="2_k0ll7"]
+[ext_resource type="Texture2D" uid="uid://c5pqslbo08sdx" path="res://main/UI/SlotMachineBase.png" id="2_x7tkb"]
+[ext_resource type="Texture2D" uid="uid://wloa4lgl6nud" path="res://main/UI/SlotMachineLeverHover.png" id="3_x7tkb"]
+[ext_resource type="Texture2D" uid="uid://b7da1vsr8a0k4" path="res://main/UI/SlotMachineButton.png" id="5_ichm1"]
+[ext_resource type="Texture2D" uid="uid://borray0mx7p3k" path="res://main/UI/SlotMachineButtonHover.png" id="6_b0int"]
+
+[node name="slotmachinething" type="Control" unique_id=1791308503]
+layout_mode = 3
+anchor_left = 14.025
+anchor_top = 1.35
+anchor_right = 14.1171875
+anchor_bottom = 1.6111112
+offset_left = -8976.0
+offset_top = -486.0
+offset_right = -8936.0
+offset_bottom = -446.0
+script = ExtResource("1_mtswj")
+metadata/_edit_use_anchors_ = true
+
+[node name="TextureRect" type="TextureRect" parent="." unique_id=1938994904]
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 0.97
+anchor_bottom = 0.95500004
+offset_right = -56.030006
+offset_bottom = -87.97001
+texture = ExtResource("2_x7tkb")
+
+[node name="StandLever" type="TextureButton" parent="." unique_id=1775116811]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.8379091
+anchor_top = 0.35074627
+anchor_right = 1.0099093
+anchor_bottom = 0.82794034
+offset_left = 0.04699707
+offset_right = 0.018981934
+offset_bottom = 0.055992126
+grow_horizontal = 2
+grow_vertical = 2
+texture_normal = ExtResource("2_k0ll7")
+texture_hover = ExtResource("3_x7tkb")
+metadata/_edit_use_anchors_ = true
+
+[node name="HitButton" type="TextureButton" parent="." unique_id=1367942609]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.16161616
+anchor_top = 0.76119405
+anchor_right = 0.4040404
+anchor_bottom = 0.76119405
+offset_right = 40.0
+offset_bottom = 40.0
+texture_normal = ExtResource("5_ichm1")
+texture_hover = ExtResource("6_b0int")
+metadata/_edit_use_anchors_ = true
+
+[node name="Label" type="Label" parent="." unique_id=1499988516]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.28282827
+anchor_top = 0.1119403
+anchor_right = 0.28282827
+anchor_bottom = 0.1119403
+offset_right = 40.0
+offset_bottom = 23.0
+metadata/_edit_use_anchors_ = true
