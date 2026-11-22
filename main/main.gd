@@ -1,5 +1,6 @@
 extends Node2D
 
+static var eventBus: EventBus = EventBus.new()
 var currentBalance: int
 var maxBalance: int
 var rolls: int

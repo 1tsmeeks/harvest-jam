@@ -3,6 +3,7 @@ extends Node2D
 
 const boardDimenstions: Vector2i = Vector2i(6,4)
 const gridSize: Vector2i = Vector2i(32,48)
+
 var cardsArray : Array[Cards]
 var currentCards: Array[Cards]
 var cardScene: PackedScene = preload("res://cards/cards.tscn")

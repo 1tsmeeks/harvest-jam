@@ -103,7 +103,7 @@ layout_mode = 2
 [node name="HSpinBox" type="SpinBox" parent="UI/WallShop/WallShop/HSplitContainer" unique_id=31425304]
 layout_mode = 2
 
-[node name="Label" type="Label" parent="UI/WallShop/WallShop/HSplitContainer" unique_id=1474791426]
+[node name="Label" type="Button" parent="UI/WallShop/WallShop/HSplitContainer" unique_id=546761235]
 layout_mode = 2
 
 [node name="HSplitContainer2" type="HSplitContainer" parent="UI/WallShop/WallShop" unique_id=1206439613]
@@ -112,7 +112,7 @@ layout_mode = 2
 [node name="VSpinBox" type="SpinBox" parent="UI/WallShop/WallShop/HSplitContainer2" unique_id=1818780902]
 layout_mode = 2
 
-[node name="Label" type="Label" parent="UI/WallShop/WallShop/HSplitContainer2" unique_id=986827236]
+[node name="Label" type="Button" parent="UI/WallShop/WallShop/HSplitContainer2" unique_id=918872974]
 layout_mode = 2
 
 [node name="Blind" type="Label" parent="UI" unique_id=869859657]
