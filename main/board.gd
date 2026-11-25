@@ -1,16 +1,24 @@
 class_name Board
 extends Node2D
 
+signal moneyGained(value: int)
+signal busted
+
 const boardDimenstions: Vector2i = Vector2i(6,4)
 const gridSize: Vector2i = Vector2i(32,48)
 
 var cardsArray : Array[Cards]
 var currentCards: Array[Cards]
 var cardScene: PackedScene = preload("res://cards/cards.tscn")
+var lockedrowcolumn: Array[Array]
 # Called when the node enters the scene tree for the first time.
 func _ready():
-	pass # Replace with function body.
+	Main.eventBus.connect("onHit",onHit)
+	Main.eventBus.connect("onStand",onStand)
+	#get_parent().eventBus.connect("onStand",on)
+
 func initBoard():
+	lockedrowcolumn.clear()
 	generateCards()
 	fillCardStacks()
 	setUpCurrentCards()
@@ -86,7 +94,43 @@ func fillCardStacks():
 					get_node("CardStacks/BustCards").add_child(card)
 			card.boardPosition = Vector2i(i,j)
 
-#func onStand():
+func onStand(): 
+	var totalEarnings: int = 0
+	var multiplier: int = 1
+	var newEarnings: int = 0
+	for i in range(get_parent().rolls):
+		var row : int = randi_range(0,boardDimenstions.y - 1)
+		var column : int  = randi_range(0,boardDimenstions.x - 1)
+		#while lockedrowcolumn[0].has(row):
+			#row = randi_range(0,boardDimenstions.x)
+		#while lockedrowcolumn[1].has(column):
+			#column = randi_range(0,boardDimenstions.y)
+		var selectedCards : Array = currentCards.filter(func(n:Cards): return n.boardPosition.y == row || n.boardPosition.x == column)
+		for card in selectedCards:
+			card.FlipCard(1)
+			await get_tree().create_timer(0.05).timeout
+		await get_tree().create_timer(0.5).timeout
+		if selectedCards.any(func(n:Cards): return n.cardType == Cards.CardType.Bust):
+			#play bust card animation
+			#wait for it to finish
+			for card in selectedCards:
+				card.FlipCard(-1)
+				
+			busted.emit()
+			return
+		var multCards : Array = selectedCards.filter(func(n:Cards): return n.cardType == Cards.CardType.Multiplier)
+		var addCards : Array = selectedCards.filter(func(n:Cards): return n.cardType == Cards.CardType.Adder)
+		for card in addCards:
+			newEarnings += card.value
+			#play adderCard animation
+		for card in multCards:
+			multiplier *= card.value
+			#play multCardanimation
+		
+		totalEarnings += newEarnings * multiplier
+		
+		for card in selectedCards:
+				card.FlipCard(-1)
 
 func onHit():
 	var cardTween = create_tween()
