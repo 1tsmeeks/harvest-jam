@@ -1,7 +1,7 @@
 class_name Board
 extends Node2D
 
-signal moneyGained(value: int)
+#signal moneyGained(value: int)
 signal busted
 
 const boardDimenstions: Vector2i = Vector2i(6,4)
@@ -11,11 +11,6 @@ var cardsArray : Array[Cards]
 var currentCards: Array[Cards]
 var cardScene: PackedScene = preload("res://cards/cards.tscn")
 var lockedrowcolumn: Array[Array]
-# Called when the node enters the scene tree for the first time.
-func _ready():
-	Main.eventBus.connect("onHit",onHit)
-	Main.eventBus.connect("onStand",onStand)
-	#get_parent().eventBus.connect("onStand",on)
 
 func initBoard():
 	lockedrowcolumn.clear()
@@ -94,13 +89,13 @@ func fillCardStacks():
 					get_node("CardStacks/BustCards").add_child(card)
 			card.boardPosition = Vector2i(i,j)
 
-func onStand(): 
+func onStand(values : Array[int]) -> int: 
 	var totalEarnings: int = 0
 	var multiplier: int = 1
 	var newEarnings: int = 0
 	for i in range(get_parent().rolls):
-		var row : int = randi_range(0,boardDimenstions.y - 1)
-		var column : int  = randi_range(0,boardDimenstions.x - 1)
+		var row : int = values[0]
+		var column : int  = values[1]
 		#while lockedrowcolumn[0].has(row):
 			#row = randi_range(0,boardDimenstions.x)
 		#while lockedrowcolumn[1].has(column):
@@ -115,9 +110,8 @@ func onStand():
 			#wait for it to finish
 			for card in selectedCards:
 				card.FlipCard(-1)
-				
 			busted.emit()
-			return
+			return -1
 		var multCards : Array = selectedCards.filter(func(n:Cards): return n.cardType == Cards.CardType.Multiplier)
 		var addCards : Array = selectedCards.filter(func(n:Cards): return n.cardType == Cards.CardType.Adder)
 		for card in addCards:
@@ -131,6 +125,7 @@ func onStand():
 		
 		for card in selectedCards:
 				card.FlipCard(-1)
+	return totalEarnings
 
 func onHit():
 	var cardTween = create_tween()
