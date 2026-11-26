@@ -175,3 +175,16 @@ func onHit():
 	await get_tree().create_timer(0.5).timeout
 	for i in range(currentCards.size()):
 		currentCards[i].FlipCard(-1)
+
+func onRoundStart():
+	fillCardStacks()
+	setUpCurrentCards()
+	return
+func onRoundEnd():
+	var cardtween: Tween = create_tween()
+	cardtween.set_parallel()
+	for i in currentCards.size():
+		cardtween.tween_property(currentCards[i],"position",get_node("CardStacks/ExhaustCards").position,0.3).set_delay(i * 0.15)
+	await cardtween.finished
+	for card in currentCards:
+		remove_child(card)

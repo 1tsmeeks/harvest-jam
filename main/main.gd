@@ -18,15 +18,18 @@ func newGame():
 	maxBalance = 0
 	rolls = 1
 	rounds = 0
-	blind = randi_range(100,1000)# put actually equation for this
+	blind = randi_range(10,100)# put actually equation for this
 	get_node("Board").initBoard()
 
 func roundStart():
 	rounds += 1
 	rolls = 1
-	blind = randi_range(100,1000)# put actually equation for this
-	get_node("UI").onRoundStart(blind,)
-
+	blind = randi_range(10,100)# put actually equation for this
+	get_node("Board").onRoundStart()
+	get_node("UI").onRoundStart(blind,currentBalance,rounds)
+func roundEnd():
+	get_node("Board").onRoundEnd()
+	return
 func onHit():
 	if rolls < 5:
 		rolls += 1
@@ -36,10 +39,11 @@ func onStand():
 	var board: Board = get_node("Board")
 	for i in range(rolls):
 		var rowsAndColumns: Array[int] = [randi_range(0,5),randi_range(0,3)]
-		while board.lockedrowcolumn[0].has(rowsAndColumns[0]):
-			rowsAndColumns[0] = randi_range(0,board.boardDimenstions.x)
-		while board.lockedrowcolumn[1].has(rowsAndColumns[1]):
-			rowsAndColumns[1] = randi_range(0,board.boardDimenstions.y)
+		if board.lockedrowcolumn.size() > 0:
+			while board.lockedrowcolumn[0].has(rowsAndColumns[0]):
+				rowsAndColumns[0] = randi_range(0,board.boardDimenstions.x)
+			while board.lockedrowcolumn[1].has(rowsAndColumns[1]):
+				rowsAndColumns[1] = randi_range(0,board.boardDimenstions.y)
 		get_node("UI/slotmachinething").onStand(rowsAndColumns)
 		var earnings: int = await board.onStand(rowsAndColumns)
 		if earnings == -1:
@@ -51,6 +55,7 @@ func onStand():
 	if currentBalance < blind:
 		gameOver()
 	else:
+		roundEnd()
 		roundStart()
 func gameOver():
 	print("Game Over")
