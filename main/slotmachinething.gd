@@ -20,5 +20,6 @@ func onStand(values : Array[int]):
 			print(values[-1])
 			slots[i].material.set_shader_parameter("y_offset",values[i] * spin_step),
 		)
-
+func setRolls(rolls: int):
+	get_node("Label").text = str(rolls)
 		

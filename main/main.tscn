@@ -94,25 +94,25 @@ metadata/_edit_use_anchors_ = true
 [node name="TextureRect" type="TextureRect" parent="UI/WallShop" unique_id=470253289]
 layout_mode = 2
 
-[node name="WallShop" type="VBoxContainer" parent="UI/WallShop" unique_id=1990738813]
+[node name="LockShopContainer" type="VBoxContainer" parent="UI/WallShop" unique_id=1990738813]
 layout_mode = 2
 
-[node name="HSplitContainer" type="HSplitContainer" parent="UI/WallShop/WallShop" unique_id=200495797]
+[node name="HSplitContainer" type="HSplitContainer" parent="UI/WallShop/LockShopContainer" unique_id=200495797]
 layout_mode = 2
 
-[node name="HSpinBox" type="SpinBox" parent="UI/WallShop/WallShop/HSplitContainer" unique_id=31425304]
+[node name="HSpinBox" type="SpinBox" parent="UI/WallShop/LockShopContainer/HSplitContainer" unique_id=31425304]
 layout_mode = 2
 
-[node name="Label" type="Button" parent="UI/WallShop/WallShop/HSplitContainer" unique_id=546761235]
+[node name="Label" type="Button" parent="UI/WallShop/LockShopContainer/HSplitContainer" unique_id=546761235]
 layout_mode = 2
 
-[node name="HSplitContainer2" type="HSplitContainer" parent="UI/WallShop/WallShop" unique_id=1206439613]
+[node name="HSplitContainer2" type="HSplitContainer" parent="UI/WallShop/LockShopContainer" unique_id=1206439613]
 layout_mode = 2
 
-[node name="VSpinBox" type="SpinBox" parent="UI/WallShop/WallShop/HSplitContainer2" unique_id=1818780902]
+[node name="VSpinBox" type="SpinBox" parent="UI/WallShop/LockShopContainer/HSplitContainer2" unique_id=1818780902]
 layout_mode = 2
 
-[node name="Label" type="Button" parent="UI/WallShop/WallShop/HSplitContainer2" unique_id=918872974]
+[node name="Label" type="Button" parent="UI/WallShop/LockShopContainer/HSplitContainer2" unique_id=918872974]
 layout_mode = 2
 
 [node name="Blind" type="Label" parent="UI" unique_id=869859657]
@@ -120,10 +120,9 @@ layout_mode = 0
 offset_right = 40.0
 offset_bottom = 23.0
 
-[node name="slotmachinething" parent="UI" unique_id=1791308503 node_paths=PackedStringArray("board") instance=ExtResource("5_3wy1v")]
+[node name="slotmachinething" parent="UI" unique_id=1791308503 instance=ExtResource("5_3wy1v")]
 layout_mode = 1
 anchor_left = 14.871473
 anchor_top = 1.5
 anchor_right = 14.96366
 anchor_bottom = 1.7611111
-board = NodePath("../../Board")

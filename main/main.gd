@@ -3,34 +3,54 @@ extends Node2D
 
 var currentBalance: int
 var maxBalance: int
+var rounds: int
 var rolls: int
 var blind: int
 
 # Called when the node enters the scene tree for the first time.
 func _ready():
 	get_node("UI/slotmachinething/StandLever").connect("pressed", onStand)
+	get_node("UI/slotmachinething/HitButton").connect("pressed",onHit)
 	newGame()
 
 func newGame():
 	currentBalance = 0
 	maxBalance = 0
 	rolls = 1
-	blind = 0
+	rounds = 0
+	blind = randi_range(100,1000)# put actually equation for this
 	get_node("Board").initBoard()
 
 func roundStart():
+	rounds += 1
 	rolls = 1
 	blind = randi_range(100,1000)# put actually equation for this
+	get_node("UI").onRoundStart(blind,)
 
-
+func onHit():
+	if rolls < 5:
+		rolls += 1
+		get_node("Board").onHit()
+	
 func onStand():
-	var rowsAndColumns: Array[int] = [randi_range(0,5),randi_range(0,3)]
-	get_node("UI/slotmachinething").onStand(rowsAndColumns)
-	var earnings: int = get_node("Board").onStand(rowsAndColumns)
-	if earnings == -1:
-		return
-	elif earnings < blind:
-		return
-	else: 
-		currentBalance += earnings
-
+	var board: Board = get_node("Board")
+	for i in range(rolls):
+		var rowsAndColumns: Array[int] = [randi_range(0,5),randi_range(0,3)]
+		while board.lockedrowcolumn[0].has(rowsAndColumns[0]):
+			rowsAndColumns[0] = randi_range(0,board.boardDimenstions.x)
+		while board.lockedrowcolumn[1].has(rowsAndColumns[1]):
+			rowsAndColumns[1] = randi_range(0,board.boardDimenstions.y)
+		get_node("UI/slotmachinething").onStand(rowsAndColumns)
+		var earnings: int = await board.onStand(rowsAndColumns)
+		if earnings == -1:
+			break
+		else: 
+			currentBalance += earnings
+			if  currentBalance > maxBalance:
+				maxBalance = currentBalance
+	if currentBalance < blind:
+		gameOver()
+	else:
+		roundStart()
+func gameOver():
+	print("Game Over")

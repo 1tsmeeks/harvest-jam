@@ -96,10 +96,7 @@ func onStand(values : Array[int]) -> int:
 	for i in range(get_parent().rolls):
 		var row : int = values[0]
 		var column : int  = values[1]
-		#while lockedrowcolumn[0].has(row):
-			#row = randi_range(0,boardDimenstions.x)
-		#while lockedrowcolumn[1].has(column):
-			#column = randi_range(0,boardDimenstions.y)
+		
 		var selectedCards : Array = currentCards.filter(func(n:Cards): return n.boardPosition.y == row || n.boardPosition.x == column)
 		for card in selectedCards:
 			card.FlipCard(1)
