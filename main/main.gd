@@ -28,14 +28,15 @@ func roundStart():
 	get_node("Board").onRoundStart()
 	get_node("UI").onRoundStart(blind,currentBalance,rounds)
 func roundEnd():
-	get_node("Board").onRoundEnd()
-	return
+	await get_node("Board").onRoundEnd()
 func onHit():
 	if rolls < 5:
 		rolls += 1
 		get_node("Board").onHit()
+		
 	
 func onStand():
+	print(rolls)
 	var board: Board = get_node("Board")
 	for i in range(rolls):
 		var rowsAndColumns: Array[int] = [randi_range(0,5),randi_range(0,3)]
@@ -46,16 +47,20 @@ func onStand():
 				rowsAndColumns[1] = randi_range(0,board.boardDimenstions.y)
 		get_node("UI/slotmachinething").onStand(rowsAndColumns)
 		var earnings: int = await board.onStand(rowsAndColumns)
+		await get_tree().create_timer(0.5).timeout
 		if earnings == -1:
-			break
+			print("busted")
+			#break
 		else: 
 			currentBalance += earnings
 			if  currentBalance > maxBalance:
 				maxBalance = currentBalance
-	if currentBalance < blind:
-		gameOver()
-	else:
-		roundEnd()
-		roundStart()
+	await roundEnd()
+	roundStart()
+	#if currentBalance < blind:
+	#	gameOver()
+	#else:
+	#	await roundEnd()
+	#	roundStart()
 func gameOver():
 	print("Game Over")

@@ -17,7 +17,6 @@ func onStand(values : Array[int]):
 		0.0,1.0,1.0).set_ease(Tween.EASE_OUT).set_trans(Tween.TRANS_CUBIC)
 	tween.tween_callback(func ():
 		for i in slots.size():
-			print(values[-1])
 			slots[i].material.set_shader_parameter("y_offset",values[i] * spin_step),
 		)
 func setRolls(rolls: int):

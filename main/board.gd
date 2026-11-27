@@ -79,6 +79,7 @@ func fillCardStacks():
 	for i in range(boardDimenstions.x):
 		for j in range(boardDimenstions.y):
 			var card: Cards = currentCards[(i * boardDimenstions.y) + j]
+			card.position = Vector2(0,0)
 			match card.cardType:
 				Cards.CardType.Adder:
 					card.position = get_node("CardStacks/CurrentCards").position
@@ -94,8 +95,8 @@ func onStand(values : Array[int]) -> int:
 	var multiplier: int = 1
 	var newEarnings: int = 0
 	for i in range(get_parent().rolls):
-		var row : int = values[0]
-		var column : int  = values[1]
+		var row : int = values[1]
+		var column : int  = values[0]
 		
 		var selectedCards : Array = currentCards.filter(func(n:Cards): return n.boardPosition.y == row || n.boardPosition.x == column)
 		for card in selectedCards:
@@ -188,3 +189,4 @@ func onRoundEnd():
 	await cardtween.finished
 	for card in currentCards:
 		remove_child(card)
+	currentCards.clear()
