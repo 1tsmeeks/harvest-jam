@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://wloa4lgl6nud"
-path="res://.godot/imported/SlotMachineLeverHover.png-f8c4a248838817f816e4a3b09f432634.ctex"
+uid="uid://bry7tp43303i8"
+path="res://.godot/imported/laser-lab-8x.png-903d5122c1a01cac15e530b2cddb3094.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://main/UI/SlotMachineLeverHover.png"
-dest_files=["res://.godot/imported/SlotMachineLeverHover.png-f8c4a248838817f816e4a3b09f432634.ctex"]
+source_file="res://potential-palettes/laser-lab-8x.png"
+dest_files=["res://.godot/imported/laser-lab-8x.png-903d5122c1a01cac15e530b2cddb3094.ctex"]
 
 [params]
 

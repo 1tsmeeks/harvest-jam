@@ -7,12 +7,15 @@ signal busted
 const boardDimenstions: Vector2i = Vector2i(6,4)
 const gridSize: Vector2i = Vector2i(32,48)
 
+var flipTime: float
+
 var cardsArray : Array[Cards]
 var currentCards: Array[Cards]
 var cardScene: PackedScene = preload("res://cards/cards.tscn")
 var lockedrowcolumn: Array[Array]
 
 func initBoard():
+	flipTime = 1.0
 	lockedrowcolumn.clear()
 	generateCards()
 	fillCardStacks()
@@ -93,36 +96,36 @@ func fillCardStacks():
 func onStand(values : Array[int]) -> int: 
 	var totalEarnings: int = 0
 	var multiplier: int = 1
-	var newEarnings: int = 0
-	for i in range(get_parent().rolls):
-		var row : int = values[1]
-		var column : int  = values[0]
-		
-		var selectedCards : Array = currentCards.filter(func(n:Cards): return n.boardPosition.y == row || n.boardPosition.x == column)
+	var baseEarnings: int = 0
+	var row : int = values[1]
+	var column : int  = values[0]
+	
+	var selectedCards : Array = currentCards.filter(func(n:Cards): return n.boardPosition.y == row || n.boardPosition.x == column)
+	for card in selectedCards:
+		card.FlipCard(1)
+		await get_tree().create_timer(0.05).timeout
+	await get_tree().create_timer(1.0).timeout
+	if selectedCards.any(func(n:Cards): return n.cardType == Cards.CardType.Bust):
+		#play bust card animation
+		#wait for it to finish
 		for card in selectedCards:
-			card.FlipCard(1)
-			await get_tree().create_timer(0.05).timeout
-		await get_tree().create_timer(0.5).timeout
-		if selectedCards.any(func(n:Cards): return n.cardType == Cards.CardType.Bust):
-			#play bust card animation
-			#wait for it to finish
-			for card in selectedCards:
+			card.FlipCard(-1)
+		busted.emit()
+		return -1
+	var multCards : Array = selectedCards.filter(func(n:Cards): return n.cardType == Cards.CardType.Multiplier)
+	var addCards : Array = selectedCards.filter(func(n:Cards): return n.cardType == Cards.CardType.Adder)
+	for card in addCards:
+		baseEarnings += card.value
+		#play adderCard animation
+	for card in multCards:
+		multiplier *= card.value
+		#play multCardanimation
+	
+	totalEarnings += baseEarnings * multiplier
+	
+	for card in selectedCards:
 				card.FlipCard(-1)
-			busted.emit()
-			return -1
-		var multCards : Array = selectedCards.filter(func(n:Cards): return n.cardType == Cards.CardType.Multiplier)
-		var addCards : Array = selectedCards.filter(func(n:Cards): return n.cardType == Cards.CardType.Adder)
-		for card in addCards:
-			newEarnings += card.value
-			#play adderCard animation
-		for card in multCards:
-			multiplier *= card.value
-			#play multCardanimation
 		
-		totalEarnings += newEarnings * multiplier
-		
-		for card in selectedCards:
-				card.FlipCard(-1)
 	return totalEarnings
 
 func onHit():

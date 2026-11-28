@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://c5pqslbo08sdx"
-path="res://.godot/imported/SlotMachineBase.png-a83656705f1e8696d12c71debd552887.ctex"
+uid="uid://borray0mx7p3k"
+path="res://.godot/imported/SlotMachineButtonHover.png-703e93fcb98b063dd0d05fd1bc208899.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://main/UI/SlotMachineBase.png"
-dest_files=["res://.godot/imported/SlotMachineBase.png-a83656705f1e8696d12c71debd552887.ctex"]
+source_file="res://main/UI/slotmachine/buttons/hitbutton/SlotMachineButtonHover.png"
+dest_files=["res://.godot/imported/SlotMachineButtonHover.png-703e93fcb98b063dd0d05fd1bc208899.ctex"]
 
 [params]
 

@@ -19,6 +19,7 @@ atlas = ExtResource("2_xchjj")
 region = Rect2(0, 0, 32, 48)
 
 [sub_resource type="Animation" id="Animation_c5yg2"]
+resource_local_to_scene = true
 resource_name = "Flip"
 length = 0.6
 tracks/0/type = "value"

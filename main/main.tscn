@@ -1,10 +1,11 @@
 [gd_scene format=3 uid="uid://bbj0qrxk62lut"]
 
-[ext_resource type="Texture2D" uid="uid://c0wu5eikcsbc4" path="res://cardslots/CardSlots.png" id="1_53q0u"]
+[ext_resource type="Texture2D" uid="uid://c0wu5eikcsbc4" path="res://main/board/cardslots/CardSlots.png" id="1_53q0u"]
 [ext_resource type="Script" uid="uid://j8gxouww2jus" path="res://main/main.gd" id="1_xwkvk"]
-[ext_resource type="Script" uid="uid://b1xmw6e3nw0cy" path="res://main/board.gd" id="2_c651c"]
-[ext_resource type="Script" uid="uid://by70qxpqmuyg" path="res://main/ui.gd" id="3_c651c"]
-[ext_resource type="PackedScene" uid="uid://p7p72lnsgx33" path="res://main/slotmachinething.tscn" id="5_3wy1v"]
+[ext_resource type="Script" uid="uid://b1xmw6e3nw0cy" path="res://main/board/board.gd" id="2_c651c"]
+[ext_resource type="Script" uid="uid://by70qxpqmuyg" path="res://main/UI/ui.gd" id="3_c651c"]
+[ext_resource type="Texture2D" uid="uid://caqdav62f75c7" path="res://main/board/cardstack/CardStack.png" id="4_kfbq2"]
+[ext_resource type="PackedScene" uid="uid://p7p72lnsgx33" path="res://main/UI/slotmachine/slotmachinething.tscn" id="5_3wy1v"]
 
 [node name="Main" type="Node2D" unique_id=1581299732]
 script = ExtResource("1_xwkvk")
@@ -26,7 +27,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-color = Color(0.21568628, 0.16470589, 0.22352941, 1)
+color = Color(0.2509804, 0.2, 0.18431373, 1)
 
 [node name="Board" type="Node2D" parent="." unique_id=1944912983]
 position = Vector2(237, 68)
@@ -46,25 +47,27 @@ points = PackedVector2Array(177, -25, -17, -25, -17, 169, 177, 169)
 closed = true
 width = 2.0
 
-[node name="CardContainer" type="Node2D" parent="Board" unique_id=694402371]
-
 [node name="CardStacks" type="Node2D" parent="Board" unique_id=36704719]
 
 [node name="CurrentCards" type="Sprite2D" parent="Board/CardStacks" unique_id=1583475656]
 position = Vector2(-39, 31)
-texture = ExtResource("1_53q0u")
+texture = ExtResource("4_kfbq2")
+offset = Vector2(1, 1)
 
 [node name="ExhaustCards" type="Sprite2D" parent="Board/CardStacks" unique_id=1680556777]
 position = Vector2(202, 140)
-texture = ExtResource("1_53q0u")
+texture = ExtResource("4_kfbq2")
+offset = Vector2(1, 1)
 
 [node name="MultiplierCards" type="Sprite2D" parent="Board/CardStacks" unique_id=163818914]
 position = Vector2(202, 86)
-texture = ExtResource("1_53q0u")
+texture = ExtResource("4_kfbq2")
+offset = Vector2(1, 1)
 
 [node name="BustCards" type="Sprite2D" parent="Board/CardStacks" unique_id=406526526]
 position = Vector2(202, 27)
-texture = ExtResource("1_53q0u")
+texture = ExtResource("4_kfbq2")
+offset = Vector2(1, 1)
 
 [node name="UI" type="Control" parent="." unique_id=722787119]
 layout_mode = 3
