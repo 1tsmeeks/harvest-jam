@@ -123,7 +123,7 @@ layout_mode = 2
 unique_name_in_owner = true
 layout_mode = 2
 
-[node name="HSpinBox" type="SpinBox" parent="UI/VBoxContainer/WallShop/LockShopContainer/HorizontalLock" unique_id=31425304]
+[node name="SpinBox" type="SpinBox" parent="UI/VBoxContainer/WallShop/LockShopContainer/HorizontalLock" unique_id=31425304]
 layout_mode = 2
 
 [node name="Button" type="Button" parent="UI/VBoxContainer/WallShop/LockShopContainer/HorizontalLock" unique_id=2094661855]
@@ -133,7 +133,7 @@ layout_mode = 2
 unique_name_in_owner = true
 layout_mode = 2
 
-[node name="VSpinBox" type="SpinBox" parent="UI/VBoxContainer/WallShop/LockShopContainer/VerticalLock" unique_id=1818780902]
+[node name="SpinBox" type="SpinBox" parent="UI/VBoxContainer/WallShop/LockShopContainer/VerticalLock" unique_id=1818780902]
 layout_mode = 2
 
 [node name="Button" type="Button" parent="UI/VBoxContainer/WallShop/LockShopContainer/VerticalLock" unique_id=5359091]

@@ -1,0 +1,41 @@
+[gd_scene format=3 uid="uid://bb15r1mjscm0b"]
+
+[ext_resource type="Script" uid="uid://vx6fcsvyrxfg" path="res://main-menu/main_menu.gd" id="1_s1chp"]
+
+[node name="MainMenu" type="Control" unique_id=409300149]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 640.0
+offset_bottom = 360.0
+script = ExtResource("1_s1chp")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=1556553385]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=291292470]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.125
+anchor_top = 0.3888889
+anchor_right = 0.125
+anchor_bottom = 0.3888889
+offset_right = 40.0
+offset_bottom = 40.0
+metadata/_edit_use_anchors_ = true
+
+[node name="Title" type="TextureRect" parent="VBoxContainer" unique_id=1208999675]
+layout_mode = 2
+
+[node name="ButtonContainer" type="VBoxContainer" parent="VBoxContainer" unique_id=331938001]
+layout_mode = 2
+
+[node name="PlayButton" type="Button" parent="VBoxContainer/ButtonContainer" unique_id=1341280895]
+layout_mode = 2
+
+[node name="QuitButton" type="Button" parent="VBoxContainer/ButtonContainer" unique_id=1407992663]
+layout_mode = 2

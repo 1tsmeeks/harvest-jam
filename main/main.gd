@@ -46,6 +46,7 @@ func onHit():
 func onStand():
 	print(rolls)
 	var board: Board = get_node("Board")
+	var earnings: int
 	for i in range(rolls):
 		var rowsAndColumns: Array[int] = [randi_range(0,5),randi_range(0,3)]
 		
@@ -54,22 +55,21 @@ func onStand():
 		while lockedAxis[1].has(rowsAndColumns[1]):
 			rowsAndColumns[1] = randi_range(0,board.boardDimenstions.y)
 		get_node("UI/slotmachinething").onStand(rowsAndColumns)
-		var earnings: int = await board.onStand(rowsAndColumns)
+		earnings = await board.onStand(rowsAndColumns)
 		await get_tree().create_timer(0.5).timeout
 		if earnings == -1:
 			print("busted")
-			#break
+			break
 		else: 
 			currentBalance += earnings
 			if  currentBalance > maxBalance:
 				maxBalance = currentBalance
-	await roundEnd()
-	roundStart()
-	#if currentBalance < blind:
-	#	gameOver()
-	#else:
-	#	await roundEnd()
-	#	roundStart()
+	if turnsLeft <= 0 && earnings < blind:
+		gameOver()
+		return
+	else:
+		await roundEnd()
+		roundStart()
 func onAxisLocked(axis: bool, index: int):
 	if !lockedAxis[int(axis)].has(index):
 		lockedAxis[int(axis)].append(index)

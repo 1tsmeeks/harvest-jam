@@ -63,6 +63,12 @@ func setUpCurrentCards():
 	cardtweenback.set_parallel()
 	for i in range(currentCards.size()):
 		cardtweenback.tween_property(currentCards[i],"position",currentCards[i].boardPosition * gridSize as Vector2,0.35).set_delay(i * 0.05)
+	await  cardtweenback.finished
+	for i in range(currentCards.size()):
+		currentCards[i].FlipCard(1)
+	await get_tree().create_timer(0.5).timeout
+	for i in range(currentCards.size()):
+		currentCards[i].FlipCard(-1)
 
 func fillCardStacks():
 	var adderCards : Array[Cards] = cardsArray.filter(func(n:Cards): return n.cardType == Cards.CardType.Adder)
@@ -118,11 +124,16 @@ func onStand(values : Array[int]) -> int:
 	for card in addCards:
 		baseEarnings += card.value
 		card.animationPlayer.play("Activated")
+		var addLabel: Label = get_node("%CurrentRoundContainer/MoneyGained")
+		addLabel.text = str(baseEarnings)
 		await card.animationPlayer.animation_finished
 		#play adderCard animation
 	for card in multCards:
-		multiplier *= card.value
+		multiplier += card.value
 		card.animationPlayer.play("Activated")
+		var multLabel: Label = get_node("%CurrentRoundContainer/Multiplier")
+		multLabel.text = str(multiplier)
+		await card.animationPlayer.animation_finished
 		#play multCardanimation
 	
 	totalEarnings += baseEarnings * multiplier
