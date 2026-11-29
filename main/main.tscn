@@ -76,56 +76,81 @@ offset_right = 638.0
 offset_bottom = 362.0
 script = ExtResource("3_c651c")
 
-[node name="CurrentBalanceLabel" type="Label" parent="UI" unique_id=1265939459]
-layout_mode = 0
-offset_left = 46.0
-offset_top = 283.0
-offset_right = 86.0
-offset_bottom = 306.0
-
-[node name="WallShop" type="HBoxContainer" parent="UI" unique_id=40308361]
-layout_mode = 1
-anchors_preset = -1
-anchor_left = 0.05956113
-anchor_top = 0.2320442
-anchor_right = 0.22126646
-anchor_bottom = 0.45287302
-offset_right = -0.16799927
-offset_bottom = 0.05996704
-metadata/_edit_use_anchors_ = true
-
-[node name="TextureRect" type="TextureRect" parent="UI/WallShop" unique_id=470253289]
-layout_mode = 2
-
-[node name="LockShopContainer" type="VBoxContainer" parent="UI/WallShop" unique_id=1990738813]
-layout_mode = 2
-
-[node name="HSplitContainer" type="HSplitContainer" parent="UI/WallShop/LockShopContainer" unique_id=200495797]
-layout_mode = 2
-
-[node name="HSpinBox" type="SpinBox" parent="UI/WallShop/LockShopContainer/HSplitContainer" unique_id=31425304]
-layout_mode = 2
-
-[node name="Label" type="Button" parent="UI/WallShop/LockShopContainer/HSplitContainer" unique_id=546761235]
-layout_mode = 2
-
-[node name="HSplitContainer2" type="HSplitContainer" parent="UI/WallShop/LockShopContainer" unique_id=1206439613]
-layout_mode = 2
-
-[node name="VSpinBox" type="SpinBox" parent="UI/WallShop/LockShopContainer/HSplitContainer2" unique_id=1818780902]
-layout_mode = 2
-
-[node name="Label" type="Button" parent="UI/WallShop/LockShopContainer/HSplitContainer2" unique_id=918872974]
-layout_mode = 2
-
-[node name="Blind" type="Label" parent="UI" unique_id=869859657]
-layout_mode = 0
-offset_right = 40.0
-offset_bottom = 23.0
-
 [node name="slotmachinething" parent="UI" unique_id=1791308503 instance=ExtResource("5_3wy1v")]
 layout_mode = 1
 anchor_left = 14.871473
 anchor_top = 1.5
 anchor_right = 14.96366
 anchor_bottom = 1.7611111
+
+[node name="VBoxContainer" type="VBoxContainer" parent="UI" unique_id=165615454]
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 0.2441003
+anchor_bottom = 1.0
+offset_right = 0.26399994
+grow_vertical = 2
+alignment = 1
+metadata/_edit_use_anchors_ = true
+
+[node name="MoneyStuff" type="VBoxContainer" parent="UI/VBoxContainer" unique_id=1810310734]
+layout_mode = 2
+metadata/_edit_use_anchors_ = true
+
+[node name="Blind" type="Label" parent="UI/VBoxContainer/MoneyStuff" unique_id=869859657]
+unique_name_in_owner = true
+layout_mode = 2
+text = "0"
+metadata/_edit_use_anchors_ = true
+
+[node name="CurrentBalanceLabel" type="Label" parent="UI/VBoxContainer/MoneyStuff" unique_id=1265939459]
+unique_name_in_owner = true
+layout_mode = 2
+text = "0"
+metadata/_edit_use_anchors_ = true
+
+[node name="WallShop" type="HBoxContainer" parent="UI/VBoxContainer" unique_id=40308361]
+layout_mode = 2
+metadata/_edit_use_anchors_ = true
+
+[node name="TextureRect" type="TextureRect" parent="UI/VBoxContainer/WallShop" unique_id=470253289]
+layout_mode = 2
+
+[node name="LockShopContainer" type="VBoxContainer" parent="UI/VBoxContainer/WallShop" unique_id=1990738813]
+layout_mode = 2
+
+[node name="HorizontalLock" type="HSplitContainer" parent="UI/VBoxContainer/WallShop/LockShopContainer" unique_id=200495797]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="HSpinBox" type="SpinBox" parent="UI/VBoxContainer/WallShop/LockShopContainer/HorizontalLock" unique_id=31425304]
+layout_mode = 2
+
+[node name="Button" type="Button" parent="UI/VBoxContainer/WallShop/LockShopContainer/HorizontalLock" unique_id=2094661855]
+layout_mode = 2
+
+[node name="VerticalLock" type="HSplitContainer" parent="UI/VBoxContainer/WallShop/LockShopContainer" unique_id=1206439613]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="VSpinBox" type="SpinBox" parent="UI/VBoxContainer/WallShop/LockShopContainer/VerticalLock" unique_id=1818780902]
+layout_mode = 2
+
+[node name="Button" type="Button" parent="UI/VBoxContainer/WallShop/LockShopContainer/VerticalLock" unique_id=5359091]
+layout_mode = 2
+
+[node name="CurrentRoundContainer" type="HBoxContainer" parent="UI/VBoxContainer" unique_id=2060471571]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="MoneyGained" type="Label" parent="UI/VBoxContainer/CurrentRoundContainer" unique_id=356791595]
+layout_mode = 2
+text = "0"
+
+[node name="x" type="Label" parent="UI/VBoxContainer/CurrentRoundContainer" unique_id=2068018465]
+layout_mode = 2
+text = "x"
+
+[node name="Multiplier" type="Label" parent="UI/VBoxContainer/CurrentRoundContainer" unique_id=1578096549]
+layout_mode = 2
+text = "0"

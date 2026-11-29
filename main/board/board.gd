@@ -12,14 +12,11 @@ var flipTime: float
 var cardsArray : Array[Cards]
 var currentCards: Array[Cards]
 var cardScene: PackedScene = preload("res://cards/cards.tscn")
-var lockedrowcolumn: Array[Array]
+
 
 func initBoard():
 	flipTime = 1.0
-	lockedrowcolumn.clear()
 	generateCards()
-	fillCardStacks()
-	setUpCurrentCards()
 
 func generateCards():
 	
@@ -108,17 +105,24 @@ func onStand(values : Array[int]) -> int:
 	if selectedCards.any(func(n:Cards): return n.cardType == Cards.CardType.Bust):
 		#play bust card animation
 		#wait for it to finish
+		var index: int  = selectedCards.find_custom(func(n): return n.cardType == Cards.CardType.Bust)
+		selectedCards[index].animationPlayer.play("Activated")
+		await selectedCards[index].animationPlayer.animation_finished
 		for card in selectedCards:
 			card.FlipCard(-1)
+		
 		busted.emit()
 		return -1
 	var multCards : Array = selectedCards.filter(func(n:Cards): return n.cardType == Cards.CardType.Multiplier)
 	var addCards : Array = selectedCards.filter(func(n:Cards): return n.cardType == Cards.CardType.Adder)
 	for card in addCards:
 		baseEarnings += card.value
+		card.animationPlayer.play("Activated")
+		await card.animationPlayer.animation_finished
 		#play adderCard animation
 	for card in multCards:
 		multiplier *= card.value
+		card.animationPlayer.play("Activated")
 		#play multCardanimation
 	
 	totalEarnings += baseEarnings * multiplier
