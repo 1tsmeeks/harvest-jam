@@ -1,5 +1,5 @@
 extends Control
-@export var num_options: int = 5;
+@export var num_options: int = 6;
 @export var slots : Array[ColorRect]
 
 

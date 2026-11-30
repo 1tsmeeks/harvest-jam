@@ -5,7 +5,26 @@
 [ext_resource type="Script" uid="uid://b1xmw6e3nw0cy" path="res://main/board/board.gd" id="2_c651c"]
 [ext_resource type="Script" uid="uid://by70qxpqmuyg" path="res://main/UI/ui.gd" id="3_c651c"]
 [ext_resource type="Texture2D" uid="uid://caqdav62f75c7" path="res://main/board/cardstack/CardStack.png" id="4_kfbq2"]
-[ext_resource type="PackedScene" uid="uid://p7p72lnsgx33" path="res://main/UI/slotmachine/slotmachinething.tscn" id="5_3wy1v"]
+[ext_resource type="Script" uid="uid://cruvv3f81j161" path="res://main/UI/slotmachine/slotmachinething.gd" id="6_fwcvl"]
+[ext_resource type="Texture2D" uid="uid://d081cjlfvv4ix" path="res://main/UI/SlotMachineBase.png" id="7_fwcvl"]
+[ext_resource type="Texture2D" uid="uid://cupk4da4wij73" path="res://main/UI/slotmachine/buttons/standlever/SlotMachineLever.png" id="8_73k8k"]
+[ext_resource type="Texture2D" uid="uid://wloa4lgl6nud" path="res://main/UI/slotmachine/buttons/standlever/SlotMachineLeverHover.png" id="9_5xyti"]
+[ext_resource type="Texture2D" uid="uid://dn7rh74iusq4k" path="res://main/UI/SlotMachineButton.png" id="10_fwcvl"]
+[ext_resource type="Texture2D" uid="uid://c6i8c55auooo4" path="res://main/UI/SlotMachineButtonHover.png" id="11_na0o7"]
+[ext_resource type="Shader" uid="uid://dog1bnshlb7wl" path="res://main/UI/slotmachine/slotmachinething.gdshader" id="13_73k8k"]
+[ext_resource type="Texture2D" uid="uid://c1yth1cyo2vmp" path="res://main/UI/reel/reel.png" id="13_na0o7"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_ichm1"]
+shader = ExtResource("13_73k8k")
+shader_parameter/tex = ExtResource("13_na0o7")
+shader_parameter/n_rows = 6.0
+shader_parameter/y_offset = 0.0
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_bxt2s"]
+shader = ExtResource("13_73k8k")
+shader_parameter/tex = ExtResource("13_na0o7")
+shader_parameter/n_rows = 6.0
+shader_parameter/y_offset = 0.0
 
 [node name="Main" type="Node2D" unique_id=1581299732]
 script = ExtResource("1_xwkvk")
@@ -30,7 +49,7 @@ grow_vertical = 2
 color = Color(0.2509804, 0.2, 0.18431373, 1)
 
 [node name="Board" type="Node2D" parent="." unique_id=1944912983]
-position = Vector2(237, 68)
+position = Vector2(369, 86)
 script = ExtResource("2_c651c")
 metadata/_edit_group_ = true
 
@@ -76,14 +95,94 @@ offset_right = 638.0
 offset_bottom = 362.0
 script = ExtResource("3_c651c")
 
-[node name="slotmachinething" parent="UI" unique_id=1791308503 instance=ExtResource("5_3wy1v")]
+[node name="slotmachinething" type="Control" parent="UI" unique_id=1791308503 node_paths=PackedStringArray("slots")]
 layout_mode = 1
-anchor_left = 14.871473
-anchor_top = 1.5
-anchor_right = 14.96366
-anchor_bottom = 1.7611111
+anchor_left = 14.050157
+anchor_top = 1.6298343
+anchor_right = 14.1423435
+anchor_bottom = 1.8909453
+offset_left = -8976.0
+offset_top = -486.0
+offset_right = -8936.0
+offset_bottom = -446.0
+script = ExtResource("6_fwcvl")
+slots = [NodePath("Slots/SlotV"), NodePath("Slots/SlotH")]
+metadata/_edit_use_anchors_ = true
+
+[node name="TextureRect" type="TextureRect" parent="UI/slotmachinething" unique_id=1938994904]
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 2.591
+anchor_bottom = 1.9030001
+offset_right = -0.030792236
+offset_bottom = 0.004211426
+texture = ExtResource("7_fwcvl")
+
+[node name="StandLever" type="TextureButton" parent="UI/slotmachinething" unique_id=1775116811]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 1.8818215
+anchor_top = 0.32708353
+anchor_right = 2.0538218
+anchor_bottom = 0.80427766
+offset_left = 0.04699707
+offset_right = 0.018981934
+offset_bottom = 0.055992126
+grow_horizontal = 2
+grow_vertical = 2
+texture_normal = ExtResource("8_73k8k")
+texture_hover = ExtResource("9_5xyti")
+metadata/_edit_use_anchors_ = true
+
+[node name="HitButton" type="TextureButton" parent="UI/slotmachinething" unique_id=1367942609]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.91078895
+anchor_top = 0.892046
+anchor_right = 1.153666
+anchor_bottom = 0.892046
+offset_right = 40.0
+offset_bottom = 40.0
+texture_normal = ExtResource("10_fwcvl")
+texture_hover = ExtResource("11_na0o7")
+metadata/_edit_use_anchors_ = true
+
+[node name="Label" type="Label" parent="UI/slotmachinething" unique_id=1499988516]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.95126843
+anchor_top = 0.044602297
+anchor_right = 0.95126843
+anchor_bottom = 0.044602297
+offset_right = 40.0
+offset_bottom = 23.0
+metadata/_edit_use_anchors_ = true
+
+[node name="Slots" type="HBoxContainer" parent="UI/slotmachinething" unique_id=571643092]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.7893504
+anchor_top = 0.4757579
+anchor_right = 1.396543
+anchor_bottom = 0.9143471
+offset_right = 40.0
+offset_bottom = -10.999992
+alignment = 1
+metadata/_edit_use_anchors_ = true
+
+[node name="SlotV" type="ColorRect" parent="UI/slotmachinething/Slots" unique_id=2000219716]
+material = SubResource("ShaderMaterial_ichm1")
+custom_minimum_size = Vector2(48, 0)
+layout_mode = 2
+
+[node name="SlotH" type="ColorRect" parent="UI/slotmachinething/Slots" unique_id=403834613]
+texture_filter = 1
+material = SubResource("ShaderMaterial_bxt2s")
+custom_minimum_size = Vector2(48, 0)
+layout_mode = 2
 
 [node name="VBoxContainer" type="VBoxContainer" parent="UI" unique_id=165615454]
+visible = false
 layout_mode = 1
 anchors_preset = -1
 anchor_right = 0.2441003

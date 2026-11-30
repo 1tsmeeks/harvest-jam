@@ -1,6 +1,6 @@
 shader_type canvas_item;
 
-uniform sampler2D tex : repeat_enable ;
+uniform sampler2D tex : repeat_enable, filter_nearest;
 uniform float n_rows = 5;
 uniform float y_offset = 0.0;
 void vertex() {

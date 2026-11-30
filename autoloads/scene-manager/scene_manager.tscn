@@ -1,0 +1,8 @@
+[gd_scene format=3 uid="uid://bhquvk1qxrxp"]
+
+[ext_resource type="Script" uid="uid://bu7pjymw4lgbj" path="res://autoloads/scene-manager/scene_manager.gd" id="1_xjqnj"]
+
+[node name="SceneManager" type="Node" unique_id=1667183072]
+script = ExtResource("1_xjqnj")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=742206775]

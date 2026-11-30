@@ -1,7 +1,6 @@
 [gd_scene format=3 uid="uid://p7p72lnsgx33"]
 
 [ext_resource type="Script" uid="uid://cruvv3f81j161" path="res://main/UI/slotmachine/slotmachinething.gd" id="1_mtswj"]
-[ext_resource type="Texture2D" uid="uid://c5pqslbo08sdx" path="res://main/UI/slotmachine/SlotMachineBase.png" id="2_x7tkb"]
 [ext_resource type="Texture2D" uid="uid://cupk4da4wij73" path="res://main/UI/slotmachine/buttons/standlever/SlotMachineLever.png" id="3_037wm"]
 [ext_resource type="Texture2D" uid="uid://wloa4lgl6nud" path="res://main/UI/slotmachine/buttons/standlever/SlotMachineLeverHover.png" id="3_x7tkb"]
 [ext_resource type="Texture2D" uid="uid://b7da1vsr8a0k4" path="res://main/UI/slotmachine/buttons/hitbutton/SlotMachineButton.png" id="5_037wm"]
@@ -89,7 +88,6 @@ anchor_right = 0.97
 anchor_bottom = 0.95500004
 offset_right = -56.030006
 offset_bottom = -87.97001
-texture = ExtResource("2_x7tkb")
 
 [node name="StandLever" type="TextureButton" parent="." unique_id=1775116811]
 layout_mode = 1
