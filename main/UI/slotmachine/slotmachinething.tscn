@@ -1,152 +1,108 @@
 [gd_scene format=3 uid="uid://p7p72lnsgx33"]
 
 [ext_resource type="Script" uid="uid://cruvv3f81j161" path="res://main/UI/slotmachine/slotmachinething.gd" id="1_mtswj"]
+[ext_resource type="Texture2D" uid="uid://bhdoru8g355ui" path="res://main/UI/slotmachine/SlotMachineBase.png" id="2_e5xqg"]
 [ext_resource type="Texture2D" uid="uid://cupk4da4wij73" path="res://main/UI/slotmachine/buttons/standlever/SlotMachineLever.png" id="3_037wm"]
+[ext_resource type="Texture2D" uid="uid://hnh0jra88fvx" path="res://main/UI/slotmachine/reel/ReelOverlay.png" id="3_s8iog"]
 [ext_resource type="Texture2D" uid="uid://wloa4lgl6nud" path="res://main/UI/slotmachine/buttons/standlever/SlotMachineLeverHover.png" id="3_x7tkb"]
-[ext_resource type="Texture2D" uid="uid://b7da1vsr8a0k4" path="res://main/UI/slotmachine/buttons/hitbutton/SlotMachineButton.png" id="5_037wm"]
-[ext_resource type="Texture2D" uid="uid://borray0mx7p3k" path="res://main/UI/slotmachine/buttons/hitbutton/SlotMachineButtonHover.png" id="6_037wm"]
-[ext_resource type="Texture2D" uid="uid://dvqsgjig5yr5c" path="res://slotmachinetest.png" id="8_bxt2s"]
+[ext_resource type="Texture2D" uid="uid://b816yj8cpaplm" path="res://main/UI/slotmachine/buttons/lockButton/LockButton.png" id="4_g63vw"]
+[ext_resource type="Texture2D" uid="uid://dn7rh74iusq4k" path="res://main/UI/slotmachine/buttons/hitbutton/SlotMachineButton.png" id="4_we15m"]
+[ext_resource type="Texture2D" uid="uid://c6i8c55auooo4" path="res://main/UI/slotmachine/buttons/hitbutton/SlotMachineButtonHover.png" id="6_037wm"]
 
-[sub_resource type="Shader" id="Shader_bxt2s"]
-code = "shader_type canvas_item;
-
-uniform sampler2D tex : repeat_enable ;
-uniform float n_rows = 5;
-uniform float y_offset = 0.0;
-void vertex() {
-	// Called for every vertex the material is visible on.
-}
-
-void fragment() {
-	vec2 uv = UV;
-	uv.y /= n_rows;
-	uv.y += y_offset;
-	COLOR.rgb *= texture(tex,uv).rgb;
-	// Called for every pixel the material is visible on.
-}
-
-//void light() {
-//	// Called for every pixel for every light affecting the CanvasItem.
-//	// Uncomment to replace the default light processing function with this one.
-//}
-"
-
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_ichm1"]
-shader = SubResource("Shader_bxt2s")
-shader_parameter/tex = ExtResource("8_bxt2s")
-shader_parameter/n_rows = 5.0
-shader_parameter/y_offset = 0.0
-
-[sub_resource type="Shader" id="Shader_b0int"]
-code = "shader_type canvas_item;
-
-uniform sampler2D tex : repeat_enable ;
-uniform float n_rows = 5;
-uniform float y_offset = 0.0;
-void vertex() {
-	// Called for every vertex the material is visible on.
-}
-
-void fragment() {
-	vec2 uv = UV;
-	uv.y /= n_rows;
-	uv.y += y_offset;
-	COLOR.rgb *= texture(tex,uv).rgb;
-	// Called for every pixel the material is visible on.
-}
-
-//void light() {
-//	// Called for every pixel for every light affecting the CanvasItem.
-//	// Uncomment to replace the default light processing function with this one.
-//}
-"
-
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_bxt2s"]
-shader = SubResource("Shader_b0int")
-shader_parameter/tex = ExtResource("8_bxt2s")
-shader_parameter/n_rows = 5.0
-shader_parameter/y_offset = 0.0
-
-[node name="slotmachinething" type="Control" unique_id=1791308503 node_paths=PackedStringArray("slots")]
+[node name="SlotMachine" type="Control" unique_id=1791308503 node_paths=PackedStringArray("slots")]
 layout_mode = 3
-anchor_left = 14.025
-anchor_top = 1.35
-anchor_right = 14.1171875
-anchor_bottom = 1.6111112
-offset_left = -8976.0
-offset_top = -486.0
-offset_right = -8936.0
-offset_bottom = -446.0
+anchors_preset = 0
+offset_right = 256.0
+offset_bottom = 256.0
 script = ExtResource("1_mtswj")
-slots = [NodePath("Slots/SlotV"), NodePath("Slots/SlotH")]
-metadata/_edit_use_anchors_ = true
+slots = [null, null]
 
-[node name="TextureRect" type="TextureRect" parent="." unique_id=1938994904]
-layout_mode = 1
-anchors_preset = -1
-anchor_right = 0.97
-anchor_bottom = 0.95500004
-offset_right = -56.030006
-offset_bottom = -87.97001
-
-[node name="StandLever" type="TextureButton" parent="." unique_id=1775116811]
-layout_mode = 1
-anchors_preset = -1
-anchor_left = 0.8379091
-anchor_top = 0.35074627
-anchor_right = 1.0099093
-anchor_bottom = 0.82794034
-offset_left = 0.04699707
-offset_right = 0.018981934
-offset_bottom = 0.055992126
-grow_horizontal = 2
-grow_vertical = 2
-texture_normal = ExtResource("3_037wm")
-texture_hover = ExtResource("3_x7tkb")
-metadata/_edit_use_anchors_ = true
-
-[node name="HitButton" type="TextureButton" parent="." unique_id=1367942609]
-layout_mode = 1
-anchors_preset = -1
-anchor_left = 0.16161616
-anchor_top = 0.76119405
-anchor_right = 0.4040404
-anchor_bottom = 0.76119405
+[node name="SlotMachineBase" type="TextureRect" parent="." unique_id=916746092]
+layout_mode = 0
 offset_right = 40.0
 offset_bottom = 40.0
-texture_normal = ExtResource("5_037wm")
+texture = ExtResource("2_e5xqg")
+
+[node name="Slots" type="Control" parent="." unique_id=1612705896]
+anchors_preset = 0
+offset_left = 77.0
+offset_top = 46.0
+offset_right = 179.0
+offset_bottom = 96.0
+
+[node name="SlotsContainer" type="HBoxContainer" parent="Slots" unique_id=226253107]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="SlotsOverlay" type="TextureRect" parent="Slots" unique_id=1905179919]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -3.0
+offset_top = -28.0
+offset_right = 3.0
+offset_bottom = 18.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("3_s8iog")
+
+[node name="WallLockContainer" type="HBoxContainer" parent="." unique_id=19513574]
+layout_mode = 0
+offset_left = 66.0
+offset_top = 99.0
+offset_right = 192.0
+offset_bottom = 139.0
+
+[node name="LockCost" type="Label" parent="WallLockContainer" unique_id=1248393501]
+layout_mode = 2
+
+[node name="Buttons" type="Control" parent="." unique_id=1343884339]
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="HLockButton" type="TextureButton" parent="Buttons" unique_id=660503639]
+layout_mode = 0
+offset_left = 67.0
+offset_top = 132.0
+offset_right = 99.0
+offset_bottom = 148.0
+texture_normal = ExtResource("4_g63vw")
+
+[node name="HitButton" type="TextureButton" parent="Buttons" unique_id=895844859]
+layout_mode = 0
+offset_left = 96.0
+offset_top = 119.0
+offset_right = 160.0
+offset_bottom = 159.0
+texture_normal = ExtResource("4_we15m")
 texture_hover = ExtResource("6_037wm")
-metadata/_edit_use_anchors_ = true
 
-[node name="Label" type="Label" parent="." unique_id=1499988516]
-layout_mode = 1
-anchors_preset = -1
-anchor_left = 0.28282827
-anchor_top = 0.1119403
-anchor_right = 0.28282827
-anchor_bottom = 0.1119403
-offset_right = 40.0
-offset_bottom = 23.0
-metadata/_edit_use_anchors_ = true
+[node name="VLockButton" type="TextureButton" parent="Buttons" unique_id=1003726249]
+layout_mode = 0
+offset_left = 158.0
+offset_top = 132.0
+offset_right = 190.0
+offset_bottom = 148.0
+texture_normal = ExtResource("4_g63vw")
 
-[node name="Slots" type="HBoxContainer" parent="." unique_id=571643092]
-layout_mode = 1
-anchors_preset = -1
-anchor_left = 1.4949495
-anchor_top = 0.24626866
-anchor_right = 1.4949495
-anchor_bottom = 0.24626866
-offset_right = 40.0
-offset_bottom = 8.0
-alignment = 1
-metadata/_edit_use_anchors_ = true
+[node name="StandLever" type="TextureButton" parent="." unique_id=344060335]
+layout_mode = 0
+offset_left = 189.0
+offset_top = 39.0
+offset_right = 229.0
+offset_bottom = 119.0
+texture_normal = ExtResource("3_037wm")
+texture_hover = ExtResource("3_x7tkb")
 
-[node name="SlotV" type="ColorRect" parent="Slots" unique_id=2000219716]
-material = SubResource("ShaderMaterial_ichm1")
-custom_minimum_size = Vector2(8, 8)
-layout_mode = 2
-
-[node name="SlotH" type="ColorRect" parent="Slots" unique_id=403834613]
-material = SubResource("ShaderMaterial_bxt2s")
-custom_minimum_size = Vector2(8, 8)
-layout_mode = 2
+[node name="Rolls" type="Label" parent="." unique_id=311029590]
+layout_mode = 0
+offset_left = 109.0
+offset_top = 11.0
+offset_right = 149.0
+offset_bottom = 34.0

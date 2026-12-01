@@ -54,7 +54,7 @@ func onStand():
 			rowsAndColumns[0] = randi_range(0,board.boardDimenstions.x)
 		while lockedAxis[1].has(rowsAndColumns[1]):
 			rowsAndColumns[1] = randi_range(0,board.boardDimenstions.y)
-		get_node("UI/slotmachinething").onStand(rowsAndColumns)
+		await get_node("UI/slotmachinething").onStand(rowsAndColumns)
 		earnings = await board.onStand(rowsAndColumns)
 		await get_tree().create_timer(0.5).timeout
 		if earnings == -1:

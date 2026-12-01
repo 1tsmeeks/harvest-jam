@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://c6i8c55auooo4"
-path="res://.godot/imported/SlotMachineButtonHover.png-c94485fc6b03e59af6b6173211691e98.ctex"
+uid="uid://c1yth1cyo2vmp"
+path="res://.godot/imported/reel.png-b965b7ed022238b2a976c66bf4ffc44b.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://main/UI/SlotMachineButtonHover.png"
-dest_files=["res://.godot/imported/SlotMachineButtonHover.png-c94485fc6b03e59af6b6173211691e98.ctex"]
+source_file="res://main/UI/slotmachine/reel/reel.png"
+dest_files=["res://.godot/imported/reel.png-b965b7ed022238b2a976c66bf4ffc44b.ctex"]
 
 [params]
 

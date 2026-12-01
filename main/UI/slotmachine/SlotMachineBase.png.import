@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://c1yth1cyo2vmp"
-path="res://.godot/imported/reel.png-8849b8f235b01aeabda9a4488b17593a.ctex"
+uid="uid://bhdoru8g355ui"
+path="res://.godot/imported/SlotMachineBase.png-5339d4db2945e0f9c99fd4bb4e873b70.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://main/UI/reel/reel.png"
-dest_files=["res://.godot/imported/reel.png-8849b8f235b01aeabda9a4488b17593a.ctex"]
+source_file="res://main/UI/slotmachine/SlotMachineBase.png"
+dest_files=["res://.godot/imported/SlotMachineBase.png-5339d4db2945e0f9c99fd4bb4e873b70.ctex"]
 
 [params]
 

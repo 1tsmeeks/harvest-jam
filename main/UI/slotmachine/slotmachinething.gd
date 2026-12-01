@@ -7,9 +7,8 @@ func onStand(values : Array[int]):
 	var offsets = {}
 	var spin_step: float = 1.0 / float(num_options)
 	
-	for slot in slots:
-		values.append(randi_range(0,num_options - 1))
-		offsets[slot] = {"from": slot.material.get_shader_parameter("y_offset"), "to": 3.0 + values[-1] * spin_step}
+	for i in slots.size():
+		offsets[slots[i]] = {"from": slots[i].material.get_shader_parameter("y_offset"), "to": 3.0 + values[i] * spin_step}
 	var tween = create_tween()
 	tween.tween_method(func(v):
 		for slot in slots:
@@ -19,6 +18,7 @@ func onStand(values : Array[int]):
 		for i in slots.size():
 			slots[i].material.set_shader_parameter("y_offset",values[i] * spin_step),
 		)
+	await tween.finished
 func setRolls(rolls: int):
 	get_node("Label").text = str(rolls)
 		

@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://d081cjlfvv4ix"
-path="res://.godot/imported/SlotMachineBase.png-a83656705f1e8696d12c71debd552887.ctex"
+uid="uid://b4o5dcihi1cqq"
+path="res://.godot/imported/SpinBox.png-3cecb0fe0c7bb29c88472b4c235b80d4.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://main/UI/SlotMachineBase.png"
-dest_files=["res://.godot/imported/SlotMachineBase.png-a83656705f1e8696d12c71debd552887.ctex"]
+source_file="res://main/UI/slotmachine/buttons/Spinbox/SpinBox.png"
+dest_files=["res://.godot/imported/SpinBox.png-3cecb0fe0c7bb29c88472b4c235b80d4.ctex"]
 
 [params]
 

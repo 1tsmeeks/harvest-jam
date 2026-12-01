@@ -1,0 +1,28 @@
+[gd_scene format=3 uid="uid://j4q7nuq7ccxv"]
+
+[ext_resource type="Script" uid="uid://bcrm7aqe074wu" path="res://main/UI/slotmachine/buttons/Spinbox/custom_spin_box.gd" id="1_wwbvm"]
+[ext_resource type="Texture2D" uid="uid://b4o5dcihi1cqq" path="res://main/UI/slotmachine/buttons/Spinbox/SpinBox.png" id="2_hkw1h"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_hkw1h"]
+atlas = ExtResource("2_hkw1h")
+region = Rect2(0, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_lird8"]
+atlas = ExtResource("2_hkw1h")
+region = Rect2(0, 32, 16, 16)
+
+[node name="VBoxContainer" type="VBoxContainer" unique_id=571437862]
+offset_right = 40.0
+offset_bottom = 40.0
+script = ExtResource("1_wwbvm")
+
+[node name="UpArrow" type="TextureButton" parent="." unique_id=163314443]
+layout_mode = 2
+texture_normal = SubResource("AtlasTexture_hkw1h")
+
+[node name="Label" type="Label" parent="." unique_id=6757496]
+layout_mode = 2
+
+[node name="DownArrow" type="TextureButton" parent="." unique_id=757940695]
+layout_mode = 2
+texture_normal = SubResource("AtlasTexture_lird8")
