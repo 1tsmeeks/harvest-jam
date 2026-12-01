@@ -2,6 +2,11 @@ extends Control
 @export var num_options: int = 6;
 @export var slots : Array[ColorRect]
 
+signal rowOrColumnLocked(rowOrColumn: bool, index: int )
+# Called when the node enters the scene tree for the first time.
+func _ready():
+	get_node("Buttons/VLockButton").connect("pressed",func(): onButtonPressed(false))
+	get_node("Buttons/HLockButton").connect("pressed",func(): onButtonPressed(true))
 
 func onStand(values : Array[int]):
 	var offsets = {}
@@ -22,3 +27,10 @@ func onStand(values : Array[int]):
 func setRolls(rolls: int):
 	get_node("Label").text = str(rolls)
 		
+func onButtonPressed(rowOrColumn: bool):
+	var value: int
+	if rowOrColumn:
+		value = get_node("WalLockContainer/HMySpinBox").value
+	else:
+		value = get_node("WalLockContainer/VMySpinBox").value
+	rowOrColumnLocked.emit(rowOrColumn,value - 1)

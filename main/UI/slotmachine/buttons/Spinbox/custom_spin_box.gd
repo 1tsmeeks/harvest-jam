@@ -1,7 +1,62 @@
+@tool
 class_name SlotMachineSpinBox
-extends VBoxContainer
+extends Range
+
+@export var upTexture: Texture2D:
+	get:
+		return upTexture
+	set(value):
+		upTexture = value
+		_btn_plus.texture_normal = upTexture
+@export var downTexture: Texture2D:
+	get:
+		return downTexture
+	set(value):
+		downTexture = value
+		_btn_minus.texture_normal = downTexture
+
+@export var panelBackground: Texture
+var vbox: VBoxContainer
+var _btn_minus: TextureButton
+var _label: Label
+var labelBackground: Panel
+var _btn_plus: TextureButton
+
+func _init() -> void:
+	# Build the internal UI hierarchy in code
+	vbox = VBoxContainer.new()
+	vbox.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	add_child(vbox)
 
 
-# Called when the node enters the scene tree for the first time.
-func _ready() -> void:
-	pass # Replace with function body.
+	_btn_plus = TextureButton.new()
+	_btn_plus.texture_normal = upTexture
+	_btn_plus.pressed.connect(func(): value += step)
+	vbox.add_child(_btn_plus)
+
+	_label = Label.new()
+	_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	_label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+
+	labelBackground = Panel.new()
+	vbox.add_child(labelBackground)
+	labelBackground.add_child(_label)
+
+	
+	_btn_minus = TextureButton.new()
+	_btn_minus.texture_normal = downTexture
+	_btn_minus.pressed.connect(func(): value -= step)
+	vbox.add_child(_btn_minus)
+	# Listen to Range's built-in signal to update the display
+	value_changed.connect(_on_value_changed)
+	_on_value_changed(value)
+
+func _on_value_changed(new_value: float) -> void:
+	if _label:
+		_label.text = str(new_value)
+
+func _get_minimum_size() -> Vector2:
+	# Ensure the Range control respects the size of its children
+	if vbox:
+		return vbox.get_combined_minimum_size()
+	return Vector2.ZERO

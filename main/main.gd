@@ -13,7 +13,7 @@ var lockedAxisCost: int
 func _ready():
 	get_node("UI/slotmachinething/StandLever").connect("pressed", onStand)
 	get_node("UI/slotmachinething/HitButton").connect("pressed",onHit)
-	get_node("UI").connect("rowOrColumnLocked",onAxisLocked)
+	get_node("UI/slotmachinething").connect("rowOrColumnLocked",onAxisLocked)
 	newGame()
 
 func newGame():
