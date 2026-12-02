@@ -2,51 +2,71 @@ class_name Main
 extends Node2D
 
 var currentBalance: int
-var maxBalance: int
 var rounds: int
 var rolls: int
 var blind: int
+var currentRoundEarnings: int
 var turnsLeft: int
 var lockedAxis: Array[Array]
 var lockedAxisCost: int
 # Called when the node enters the scene tree for the first time.
 func _ready():
-	get_node("UI/slotmachinething/StandLever").connect("pressed", onStand)
-	get_node("UI/slotmachinething/HitButton").connect("pressed",onHit)
-	get_node("UI/slotmachinething").connect("rowOrColumnLocked",onAxisLocked)
+	get_node("UI/SlotMachine/StandLever").connect("pressed", onStand)
+	get_node("UI/SlotMachine/Buttons/HitButton").connect("pressed",onHit)
+	get_node("UI/SlotMachine").connect("rowOrColumnLocked",onAxisLocked)
 	newGame()
 
 func newGame():
 	currentBalance = 0
-	maxBalance = 0
 	rounds = 1
-	lockedAxis.clear()
-	lockedAxis.append([])
-	lockedAxis.append([])
+	
 	get_node("Board").initBoard()
 	roundStart()
 
 func roundStart():
-	if turnsLeft == 0:
-		turnsLeft = 3
-		rounds += 1
-	rolls = 1
-	blind = randi_range(10,100)# put actually equation for this
-	get_node("Board").onRoundStart()
+	var principle: int = 10
+	var interestRate: float = 0.05
+	print("RoundStart")
+	turnsLeft = 3
+	lockedAxisCost = int(1 * pow(1 + interestRate,rounds)) # ` is the principle
+	blind = int(principle * pow(1 + interestRate,rounds))
 	get_node("UI").onRoundStart()
+	turnStart()
 func roundEnd():
-	turnsLeft -= 1
-	await get_node("Board").onRoundEnd()
+	print("roundEnd")
+	if  currentRoundEarnings < blind:
+		gameOver()
+		return
+	else:
+		rounds += 1
+		roundStart()
+	
 func onHit():
 	if rolls < 5:
 		rolls += 1
 		get_node("Board").onHit()
 		
+func turnStart():
+	rolls = 1
+	lockedAxis.clear()
+	lockedAxis.append([])
+	lockedAxis.append([])
+	get_node("Board").onTurnStart()
+	get_node("UI").onTurnStart()
+	
+	#hand control to ui
+func turnEnd():
+	turnsLeft -= 1
+	get_node("UI").onTurnEnd()
+	await get_node("Board").onTurnEnd()
+	if turnsLeft <= 0:
+		roundEnd()
+	else:
+		turnStart()
 	
 func onStand():
-	print(rolls)
 	var board: Board = get_node("Board")
-	var earnings: int
+	var turnEarnings: int
 	for i in range(rolls):
 		var rowsAndColumns: Array[int] = [randi_range(0,5),randi_range(0,3)]
 		
@@ -54,22 +74,17 @@ func onStand():
 			rowsAndColumns[0] = randi_range(0,board.boardDimenstions.x)
 		while lockedAxis[1].has(rowsAndColumns[1]):
 			rowsAndColumns[1] = randi_range(0,board.boardDimenstions.y)
-		await get_node("UI/slotmachinething").onStand(rowsAndColumns)
-		earnings = await board.onStand(rowsAndColumns)
+		await get_node("UI/SlotMachine").onStand(rowsAndColumns)
+		turnEarnings = await board.onStand(rowsAndColumns)
 		await get_tree().create_timer(0.5).timeout
-		if earnings == -1:
+		if turnEarnings == -1:
 			print("busted")
 			break
 		else: 
-			currentBalance += earnings
-			if  currentBalance > maxBalance:
-				maxBalance = currentBalance
-	if turnsLeft <= 0 && earnings < blind:
-		gameOver()
-		return
-	else:
-		await roundEnd()
-		roundStart()
+			currentBalance += turnEarnings
+			currentRoundEarnings += turnEarnings
+	await turnEnd()
+
 func onAxisLocked(axis: bool, index: int):
 	if !lockedAxis[int(axis)].has(index):
 		lockedAxis[int(axis)].append(index)

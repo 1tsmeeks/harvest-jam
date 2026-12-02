@@ -117,10 +117,12 @@ offset_bottom = 67.0
 layout_mode = 2
 
 [node name="Rounds" type="Label" parent="UI/InfoPanel/VBoxContainer2/HBoxContainer" unique_id=704187770]
+unique_name_in_owner = true
 layout_mode = 2
 text = "1"
 
 [node name="TurnsLeft" type="Label" parent="UI/InfoPanel/VBoxContainer2/HBoxContainer" unique_id=2058460279]
+unique_name_in_owner = true
 layout_mode = 2
 text = "3/3"
 

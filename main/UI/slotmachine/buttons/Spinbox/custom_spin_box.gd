@@ -15,7 +15,11 @@ extends Range
 		downTexture = value
 		_btn_minus.texture_normal = downTexture
 
-@export var panelBackground: Texture
+@export var panelBackground: Texture2D:
+	get:
+		return panelBackground
+	set(value):
+		panelBackground = value
 var vbox: VBoxContainer
 var _btn_minus: TextureButton
 var _label: Label

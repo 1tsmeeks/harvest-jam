@@ -5,6 +5,8 @@
 [ext_resource type="Texture2D" uid="uid://cupk4da4wij73" path="res://main/UI/slotmachine/buttons/standlever/SlotMachineLever.png" id="3_037wm"]
 [ext_resource type="Texture2D" uid="uid://hnh0jra88fvx" path="res://main/UI/slotmachine/reel/ReelOverlay.png" id="3_s8iog"]
 [ext_resource type="Texture2D" uid="uid://wloa4lgl6nud" path="res://main/UI/slotmachine/buttons/standlever/SlotMachineLeverHover.png" id="3_x7tkb"]
+[ext_resource type="Shader" uid="uid://dog1bnshlb7wl" path="res://main/UI/slotmachine/slotmachinething.gdshader" id="3_yvqxn"]
+[ext_resource type="Texture2D" uid="uid://c1yth1cyo2vmp" path="res://main/UI/slotmachine/reel/reel.png" id="4_876rm"]
 [ext_resource type="Texture2D" uid="uid://b816yj8cpaplm" path="res://main/UI/slotmachine/buttons/lockButton/LockButton.png" id="4_g63vw"]
 [ext_resource type="Script" uid="uid://bcrm7aqe074wu" path="res://main/UI/slotmachine/buttons/Spinbox/custom_spin_box.gd" id="4_qehw6"]
 [ext_resource type="Texture2D" uid="uid://dn7rh74iusq4k" path="res://main/UI/slotmachine/buttons/hitbutton/SlotMachineButton.png" id="4_we15m"]
@@ -12,13 +14,25 @@
 [ext_resource type="Texture2D" uid="uid://c6i8c55auooo4" path="res://main/UI/slotmachine/buttons/hitbutton/SlotMachineButtonHover.png" id="6_037wm"]
 [ext_resource type="Texture2D" uid="uid://dl4sbbu5jq4kx" path="res://main/UI/slotmachine/buttons/Spinbox/buttonDown.tres" id="6_rrjgb"]
 
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_rrjgb"]
+shader = ExtResource("3_yvqxn")
+shader_parameter/tex = ExtResource("4_876rm")
+shader_parameter/n_rows = 6.0
+shader_parameter/y_offset = 0.0
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_2c58j"]
+shader = ExtResource("3_yvqxn")
+shader_parameter/tex = ExtResource("4_876rm")
+shader_parameter/n_rows = 6.0
+shader_parameter/y_offset = 0.0
+
 [node name="SlotMachine" type="Control" unique_id=1791308503 node_paths=PackedStringArray("slots")]
 layout_mode = 3
 anchors_preset = 0
 offset_right = 256.0
 offset_bottom = 256.0
 script = ExtResource("1_mtswj")
-slots = [null, null]
+slots = [NodePath("Slots/SlotsContainer/HSlot"), NodePath("Slots/SlotsContainer/VSlot")]
 
 [node name="SlotMachineBase" type="TextureRect" parent="." unique_id=916746092]
 layout_mode = 0
@@ -41,6 +55,16 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 
+[node name="HSlot" type="ColorRect" parent="Slots/SlotsContainer" unique_id=1303739906]
+material = SubResource("ShaderMaterial_rrjgb")
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="VSlot" type="ColorRect" parent="Slots/SlotsContainer" unique_id=1520212530]
+material = SubResource("ShaderMaterial_2c58j")
+layout_mode = 2
+size_flags_horizontal = 3
+
 [node name="SlotsOverlay" type="TextureRect" parent="Slots" unique_id=1905179919]
 layout_mode = 1
 anchors_preset = 15
@@ -60,6 +84,7 @@ offset_left = 66.0
 offset_top = 97.0
 offset_right = 190.0
 offset_bottom = 137.0
+alignment = 1
 
 [node name="HMySpinBox" type="Range" parent="WallLockContainer" unique_id=894862566]
 unique_name_in_owner = false
@@ -144,6 +169,7 @@ metadata/_custom_type_script = "uid://bcrm7aqe074wu"
 
 [node name="LockCost" type="Label" parent="WallLockContainer" unique_id=1248393501]
 layout_mode = 2
+text = "100000"
 
 [node name="VMySpinBox" type="Range" parent="WallLockContainer" unique_id=1840023552]
 unique_name_in_owner = false

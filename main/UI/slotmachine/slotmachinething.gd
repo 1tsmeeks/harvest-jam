@@ -25,12 +25,12 @@ func onStand(values : Array[int]):
 		)
 	await tween.finished
 func setRolls(rolls: int):
-	get_node("Label").text = str(rolls)
+	get_node("Rolls").text = str(rolls)
 		
 func onButtonPressed(rowOrColumn: bool):
 	var value: int
 	if rowOrColumn:
-		value = get_node("WalLockContainer/HMySpinBox").value
+		value = get_node("WallLockContainer/HMySpinBox").value
 	else:
-		value = get_node("WalLockContainer/VMySpinBox").value
+		value = get_node("WallLockContainer/VMySpinBox").value
 	rowOrColumnLocked.emit(rowOrColumn,value - 1)

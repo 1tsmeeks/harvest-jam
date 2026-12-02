@@ -195,11 +195,11 @@ func onHit():
 	for i in range(currentCards.size()):
 		currentCards[i].FlipCard(-1)
 
-func onRoundStart():
+func onTurnStart():
 	fillCardStacks()
 	setUpCurrentCards()
 	return
-func onRoundEnd():
+func onTurnEnd():
 	var cardtween: Tween = create_tween()
 	cardtween.set_parallel()
 	for i in currentCards.size():
