@@ -4,49 +4,64 @@ extends Node2D
 #signal moneyGained(value: int)
 signal busted
 
-const boardDimenstions: Vector2i = Vector2i(6,4)
+const boardDimenstions: Vector2i = Vector2i(7,5)
 const gridSize: Vector2i = Vector2i(32,48)
+
 
 var flipTime: float
 
-var cardsArray : Array[Cards]
+var adderCardsValues: Array[int]
+var multCardsValues: Array[int]
 var currentCards: Array[Cards]
+var lockCards: Array[Cards]
 var cardScene: PackedScene = preload("res://cards/cards.tscn")
 
 
 func initBoard():
 	flipTime = 1.0
-	generateCards()
 
-func generateCards():
-	
-	for i in range(48):
-		var newCard: Cards = cardScene.instantiate();
+func CreateCard(cardtype: Cards.CardType,value) -> Cards:
+	var card: Cards = cardScene.instantiate()
+	card.cardType = cardtype
+	card.value = value
+	return card
+
+func generateCardsValue():
+	const multCardCount = 10
+	const adderCardCount = 55
+	multCardsValues.clear()
+	adderCardsValues.clear()
+	for i in range(multCardCount):
 		match i:
-			_ when i < 5:
-				newCard.cardType = Cards.CardType.Bust
-			_ when i < 35:
-				newCard.cardType = Cards.CardType.Adder
-				match i:
-					_ when i < 15:
-						newCard.value = 5
-					_ when i < 25:
-						newCard.value = 10
-					_:
-						newCard.value = 20
+			_ when i < 4:
+				multCardsValues.append(2)
+			_ when i < 7:
+				multCardsValues.append(3)
+			_ when i < 9:
+				multCardsValues.append(4) 
 			_:
-				newCard.cardType = Cards.CardType.Multiplier
-				match i:
-					_ when i < 39:
-						newCard.value = 2
-					_ when i < 43:
-						newCard.value = 3
-					_ when i < 47:
-						newCard.value = 4
-					_:
-						newCard.value = 5
-		cardsArray.append(newCard)
-
+				multCardsValues.append(5)
+	for i in range(adderCardCount):
+		match i:
+			_ when i < 9:
+				adderCardsValues.append(1)
+			_ when i < 18:
+				adderCardsValues.append(2)
+			_ when i < 27:
+				adderCardsValues.append(3)
+			_ when i < 33:
+				adderCardsValues.append(4)
+			_ when i < 39:
+				adderCardsValues.append(5)
+			_ when i < 45:
+				adderCardsValues.append(6)
+			_ when i < 49:
+				adderCardsValues.append(7)
+			_ when i < 53:
+				adderCardsValues.append(8)
+			_ when i < 55:
+				adderCardsValues.append(9)
+			
 func setUpCurrentCards():
 	var cardtween = create_tween()
 	cardtween.set_parallel()
@@ -54,6 +69,7 @@ func setUpCurrentCards():
 	for container in get_node("CardStacks").get_children():
 		if container.name == "CurrentCards" || container.name == "ExhaustCards":
 			continue
+		print(container.get_child_count())
 		for i in range(container.get_child_count()):
 			container.get_child(i).call_deferred("reparent",self)
 			cardtween.tween_property(container.get_child(i),"position",get_node("CardStacks/CurrentCards").position,0.35).set_delay(i * 0.15)
@@ -71,16 +87,19 @@ func setUpCurrentCards():
 		currentCards[i].FlipCard(-1)
 
 func fillCardStacks():
-	var adderCards : Array[Cards] = cardsArray.filter(func(n:Cards): return n.cardType == Cards.CardType.Adder)
-	adderCards.shuffle()
-	currentCards.append_array(adderCards.slice(0,21))
+	adderCardsValues.shuffle()
+	var adderCards : Array[Cards]
+	for i in range(32):
+		adderCards.append(CreateCard(Cards.CardType.Adder,adderCardsValues.pop_back()))
+	currentCards.append_array(adderCards)
 
-	var multCards : Array[Cards] = cardsArray.filter(func(n:Cards): return n.cardType == Cards.CardType.Multiplier)
-	multCards.shuffle()
-	currentCards.append_array(multCards.slice(0,2))
+	var multCards : Array[Cards]
+	multCardsValues.shuffle()
+	for i in range(2):
+		multCards.append(CreateCard(Cards.CardType.Multiplier,multCardsValues.pop_back()))
+	currentCards.append_array(multCards)
 
-	var bustCards : Array[Cards] = cardsArray.filter(func(n:Cards): return n.cardType == Cards.CardType.Bust)
-	currentCards.append(bustCards[0])
+	currentCards.append(CreateCard(Cards.CardType.Bust,-1))
 	currentCards.shuffle()
 	for i in range(boardDimenstions.x):
 		for j in range(boardDimenstions.y):
@@ -109,14 +128,11 @@ func onStand(values : Array[int]) -> int:
 		await get_tree().create_timer(0.05).timeout
 	await get_tree().create_timer(1.0).timeout
 	if selectedCards.any(func(n:Cards): return n.cardType == Cards.CardType.Bust):
-		#play bust card animation
-		#wait for it to finish
 		var index: int  = selectedCards.find_custom(func(n): return n.cardType == Cards.CardType.Bust)
 		selectedCards[index].animationPlayer.play("Activated")
 		await selectedCards[index].animationPlayer.animation_finished
 		for card in selectedCards:
 			card.FlipCard(-1)
-		
 		busted.emit()
 		return -1
 	var multCards : Array = selectedCards.filter(func(n:Cards): return n.cardType == Cards.CardType.Multiplier)
@@ -126,8 +142,8 @@ func onStand(values : Array[int]) -> int:
 		card.animationPlayer.play("Activated")
 		var addLabel: Label = get_node("%CurrentRoundContainer/MoneyGained")
 		addLabel.text = str(baseEarnings)
+		get_node("%HUD").scoreLabelAnimation(to_global(card.position),str(card.value))
 		await card.animationPlayer.animation_finished
-		#play adderCard animation
 	for card in multCards:
 		multiplier += card.value
 		card.animationPlayer.play("Activated")
@@ -149,8 +165,8 @@ func onHit():
 	for i in range(currentCards.size()):
 		cardTween.tween_property(currentCards[i],"position",get_node("CardStacks/CurrentCards").position,0.35).set_delay(i * 0.05)
 	var adderCards: Array[Cards] = currentCards.filter(func(n:Cards): return n.cardType == Cards.CardType.Adder)
-	var bustCard: Cards = cardsArray[cardsArray.find_custom(func(n:Cards): return n.cardType == Cards.CardType.Bust && !currentCards.has(n))]
-	var multCard: Cards = cardsArray[cardsArray.find_custom(func(n:Cards): return n.cardType == Cards.CardType.Multiplier && !currentCards.has(n))]
+	var bustCard: Cards = CreateCard(Cards.CardType.Bust,-1)
+	var multCard: Cards = CreateCard(Cards.CardType.Multiplier,multCardsValues.pop_back())
 
 	await cardTween.finished
 	var exhaustCardsTweener = create_tween()
@@ -175,7 +191,7 @@ func onHit():
 		removedCards.append(adderCards.pop_at(index))
 	exhaustCardsTweener.set_parallel(false)
 	for card in removedCards:
-		exhaustCardsTweener.tween_callback(remove_child.bind(card))
+		exhaustCardsTweener.tween_callback(card.queue_free)
 	await  exhaustCardsTweener.finished
 	var newCardTweener = create_tween()
 	newCardTweener.set_parallel()
@@ -194,8 +210,8 @@ func onHit():
 	await get_tree().create_timer(0.5).timeout
 	for i in range(currentCards.size()):
 		currentCards[i].FlipCard(-1)
-
 func onTurnStart():
+	generateCardsValue()
 	fillCardStacks()
 	setUpCurrentCards()
 	return
@@ -206,5 +222,38 @@ func onTurnEnd():
 		cardtween.tween_property(currentCards[i],"position",get_node("CardStacks/ExhaustCards").position,0.3).set_delay(i * 0.15)
 	await cardtween.finished
 	for card in currentCards:
-		remove_child(card)
+		card.queue_free()
 	currentCards.clear()
+
+func firstTimeAxisLocked(card: Cards):
+	lockCards.back().position = get_node("CardStacks/CurrentCards").position
+	add_child(lockCards.back())
+	var tween = create_tween()
+	tween.tween_property(card,"position",Vector2(card.boardPosition * gridSize),0.5)
+	tween.tween_callback(card.FlipCard.bind(1))
+func onAxisLocked(axis: bool, index: int):
+	if axis:
+		if !lockCards.any(func(n): return n.boardPosition.y == index):
+			lockCards.append(CreateCard(Cards.CardType.Locked,1))
+			lockCards.back().boardPosition = Vector2(-1,index)
+			firstTimeAxisLocked(lockCards.back())
+		else:
+			AxisLockedHelper(lockCards[lockCards.find_custom(func(n): return n.boardPosition.y == index)])
+
+	else:
+		if !lockCards.any(func(n): return n.boardPosition.x):
+			lockCards.append(CreateCard(Cards.CardType.Locked,1))
+			lockCards.back().boardPosition = Vector2(index,-1)
+			firstTimeAxisLocked(lockCards.back())
+		else:
+			AxisLockedHelper(lockCards[lockCards.find_custom(func(n): return n.boardPosition.x == index)])
+
+func AxisLockedHelper(originalCard: Cards):
+	lockCards.append(CreateCard(Cards.CardType.Locked,originalCard.value + 1))
+	lockCards.back().boardPosition = originalCard.boardPosition
+	lockCards.back().position = get_node("CardStacks/CurrentCards").position
+	add_child(lockCards.back())
+	var tween = create_tween()
+	tween.tween_property(originalCard,"position",get_node("CardStacks/ExhaustCards"),0.5)
+	tween.tween_callback(originalCard.queue_free)
+	tween.tween_property(lockCards.back(),"position",Vector2(lockCards.back().boardPosition * gridSize),0.5)

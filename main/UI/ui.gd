@@ -3,6 +3,7 @@ extends Control
 
 func onRoundStart():
 	var main: Main = get_parent()
+	get_node("InfoPanel/BlindProgressBar").max_value = main.blind
 	get_node("%Blind").text = str(main.blind)
 	get_node("%CurrentRoundEarnings").text = "0"
 	get_node("%Rounds").text = str(main.rounds)
@@ -16,4 +17,5 @@ func onTurnStart():
 	get_node("%CurrentRoundContainer/Multiplier").text = "0"
 func onTurnEnd():
 	var main: Main = get_parent()
+	get_node("InfoPanel/BlindProgressBar").value = main.currentRoundEarnings
 	get_node("%CurrentRoundEarnings").text = str(main.currentRoundEarnings)

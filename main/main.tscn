@@ -7,6 +7,28 @@
 [ext_resource type="Texture2D" uid="uid://caqdav62f75c7" path="res://main/board/cardstack/CardStack.png" id="4_kfbq2"]
 [ext_resource type="Texture2D" uid="uid://cyxb574chbvri" path="res://main/UI/RoundInfoPanel/RoundInfoPanel.png" id="6_kfbq2"]
 [ext_resource type="PackedScene" uid="uid://p7p72lnsgx33" path="res://main/UI/slotmachine/slotmachinething.tscn" id="7_4dugh"]
+[ext_resource type="Texture2D" uid="uid://kxby86lk57v" path="res://main/UI/RoundInfoPanel/ProgressBar/ProgressBarUnder.png" id="7_na0o7"]
+[ext_resource type="Texture2D" uid="uid://c6qcnsmqesnex" path="res://main/UI/RoundInfoPanel/ProgressBar/ProgressBarOverl.png" id="8_73k8k"]
+[ext_resource type="Texture2D" uid="uid://b0deepm50fwyv" path="res://main/UI/RoundInfoPanel/ProgressBar/ProgressBarFill.png" id="9_5xyti"]
+[ext_resource type="Texture2D" uid="uid://c05nxd32rtc5k" path="res://main/UI/RoundInfoPanel/CurrentRoundThingy/LabelBackground/background.png" id="10_na0o7"]
+[ext_resource type="LabelSettings" uid="uid://cl2ciiu0075ab" path="res://main/UiLabel.tres" id="11_s758e"]
+[ext_resource type="Texture2D" uid="uid://c15pkd16fpdo8" path="res://main/UI/RoundInfoPanel/CurrentRoundThingy/x.png" id="12_4hmqs"]
+[ext_resource type="LabelSettings" uid="uid://dli1msapnf2fg" path="res://main/UI/RoundInfoPanel/new_label_settings.tres" id="13_73k8k"]
+[ext_resource type="Script" uid="uid://bbbcva4fhqxku" path="res://main/hud.gd" id="15_5xyti"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_73k8k"]
+texture = ExtResource("10_na0o7")
+texture_margin_left = 4.0
+texture_margin_top = 6.0
+texture_margin_right = 4.0
+texture_margin_bottom = 6.0
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_5xyti"]
+texture = ExtResource("10_na0o7")
+texture_margin_left = 4.0
+texture_margin_top = 6.0
+texture_margin_right = 4.0
+texture_margin_bottom = 6.0
 
 [node name="Main" type="Node2D" unique_id=1581299732]
 script = ExtResource("1_xwkvk")
@@ -41,7 +63,7 @@ texture = ExtResource("1_53q0u")
 centered = false
 offset = Vector2(-16, -24)
 region_enabled = true
-region_rect = Rect2(0, 0, 192, 192)
+region_rect = Rect2(0, 0, 224, 240)
 
 [node name="CardStacks" type="Node2D" parent="Board" unique_id=36704719]
 
@@ -51,17 +73,17 @@ texture = ExtResource("4_kfbq2")
 offset = Vector2(1, 1)
 
 [node name="ExhaustCards" type="Sprite2D" parent="Board/CardStacks" unique_id=1680556777]
-position = Vector2(202, 140)
+position = Vector2(233, 180)
 texture = ExtResource("4_kfbq2")
 offset = Vector2(1, 1)
 
 [node name="MultiplierCards" type="Sprite2D" parent="Board/CardStacks" unique_id=163818914]
-position = Vector2(202, 86)
+position = Vector2(232, 107)
 texture = ExtResource("4_kfbq2")
 offset = Vector2(1, 1)
 
 [node name="BustCards" type="Sprite2D" parent="Board/CardStacks" unique_id=406526526]
-position = Vector2(202, 27)
+position = Vector2(229, 43)
 texture = ExtResource("4_kfbq2")
 offset = Vector2(1, 1)
 
@@ -78,69 +100,116 @@ offset_right = 40.0
 offset_bottom = 40.0
 texture = ExtResource("6_kfbq2")
 
-[node name="VBoxContainer" type="VBoxContainer" parent="UI/InfoPanel" unique_id=962848471]
-layout_mode = 0
-offset_top = 2.0
-offset_right = 60.0
-offset_bottom = 79.0
-
-[node name="Blind" type="Label" parent="UI/InfoPanel/VBoxContainer" unique_id=869859657]
+[node name="BlindProgressBar" type="TextureProgressBar" parent="UI/InfoPanel" unique_id=876922986]
 unique_name_in_owner = true
-layout_mode = 2
-text = "0"
+layout_mode = 1
+anchors_preset = -1
+offset_right = 256.0
+offset_bottom = 48.0
+texture_under = ExtResource("7_na0o7")
+texture_over = ExtResource("8_73k8k")
+texture_progress = ExtResource("9_5xyti")
 metadata/_edit_use_anchors_ = true
 
-[node name="CurrentRoundEarnings" type="Label" parent="UI/InfoPanel/VBoxContainer" unique_id=766061510]
+[node name="CurrentRoundContainer" type="HBoxContainer" parent="UI/InfoPanel" unique_id=2060471571]
 unique_name_in_owner = true
-layout_mode = 2
-text = "0"
-
-[node name="CurrentRoundContainer" type="HBoxContainer" parent="UI/InfoPanel/VBoxContainer" unique_id=2060471571]
-unique_name_in_owner = true
-layout_mode = 2
-
-[node name="MoneyGained" type="Label" parent="UI/InfoPanel/VBoxContainer/CurrentRoundContainer" unique_id=356791595]
-layout_mode = 2
-text = "0"
-
-[node name="Multiplier" type="Label" parent="UI/InfoPanel/VBoxContainer/CurrentRoundContainer" unique_id=1578096549]
-layout_mode = 2
-text = "0"
-
-[node name="VBoxContainer2" type="VBoxContainer" parent="UI/InfoPanel" unique_id=1575310333]
 layout_mode = 0
-offset_left = 70.0
-offset_right = 128.0
-offset_bottom = 67.0
+offset_left = 3.0
+offset_top = 46.0
+offset_right = 91.0
+offset_bottom = 81.0
+theme_override_constants/separation = 0
 
-[node name="HBoxContainer" type="HBoxContainer" parent="UI/InfoPanel/VBoxContainer2" unique_id=1599881660]
+[node name="MoneyGained" type="Label" parent="UI/InfoPanel/CurrentRoundContainer" unique_id=356791595]
+custom_minimum_size = Vector2(32, 2)
+layout_mode = 2
+theme_override_styles/normal = SubResource("StyleBoxTexture_73k8k")
+text = "0"
+label_settings = ExtResource("11_s758e")
+horizontal_alignment = 1
+
+[node name="TextureRect" type="TextureRect" parent="UI/InfoPanel/CurrentRoundContainer" unique_id=176322195]
+custom_maximum_size = Vector2(-1, 16)
+layout_mode = 2
+size_flags_vertical = 4
+texture = ExtResource("12_4hmqs")
+stretch_mode = 4
+
+[node name="Multiplier" type="Label" parent="UI/InfoPanel/CurrentRoundContainer" unique_id=1578096549]
+custom_minimum_size = Vector2(32, 32)
+layout_mode = 2
+theme_override_styles/normal = SubResource("StyleBoxTexture_5xyti")
+text = "0"
+label_settings = ExtResource("11_s758e")
+horizontal_alignment = 1
+
+[node name="HBoxContainer" type="HBoxContainer" parent="UI/InfoPanel" unique_id=1519876660]
+layout_mode = 0
+offset_left = 96.0
+offset_top = 42.0
+offset_right = 155.0
+offset_bottom = 65.0
+
+[node name="CurrentRoundEarnings" type="Label" parent="UI/InfoPanel/HBoxContainer" unique_id=632880364]
+unique_name_in_owner = true
 layout_mode = 2
 
-[node name="Rounds" type="Label" parent="UI/InfoPanel/VBoxContainer2/HBoxContainer" unique_id=704187770]
+[node name="Slash" type="Label" parent="UI/InfoPanel/HBoxContainer" unique_id=2146582788]
+layout_mode = 2
+text = "/"
+
+[node name="Blind" type="Label" parent="UI/InfoPanel/HBoxContainer" unique_id=1104854181]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="UI/InfoPanel" unique_id=1575310333]
+layout_mode = 0
+offset_left = 98.0
+offset_top = 62.0
+offset_right = 138.0
+offset_bottom = 84.0
+theme_override_constants/separation = -2
+
+[node name="HBoxContainer" type="HBoxContainer" parent="UI/InfoPanel/VBoxContainer" unique_id=1599881660]
+layout_mode = 2
+
+[node name="Rounds" type="Label" parent="UI/InfoPanel/VBoxContainer/HBoxContainer" unique_id=704187770]
 unique_name_in_owner = true
 layout_mode = 2
 text = "1"
+label_settings = ExtResource("13_73k8k")
 
-[node name="TurnsLeft" type="Label" parent="UI/InfoPanel/VBoxContainer2/HBoxContainer" unique_id=2058460279]
+[node name="TurnsLeft" type="Label" parent="UI/InfoPanel/VBoxContainer/HBoxContainer" unique_id=2058460279]
 unique_name_in_owner = true
 layout_mode = 2
 text = "3/3"
+label_settings = ExtResource("13_73k8k")
 
-[node name="CurrentBalance" type="Label" parent="UI/InfoPanel/VBoxContainer2" unique_id=1763454779]
+[node name="CurrentBalance" type="Label" parent="UI/InfoPanel/VBoxContainer" unique_id=1763454779]
 unique_name_in_owner = true
 layout_mode = 2
 text = "0"
+label_settings = ExtResource("13_73k8k")
+
+[node name="VSeparator" type="ColorRect" parent="UI" unique_id=300479530]
+layout_mode = 0
+offset_left = 256.0
+offset_top = -1.0
+offset_right = 260.0
+offset_bottom = 359.0
+color = Color(0.52156866, 0.42745098, 0.32156864, 1)
 
 [node name="SlotMachine" parent="UI" unique_id=1791308503 instance=ExtResource("7_4dugh")]
 layout_mode = 0
 offset_left = -19.0
-offset_top = 104.0
+offset_top = 88.0
 offset_right = 237.0
-offset_bottom = 360.0
+offset_bottom = 344.0
 
-[node name="VSeparator" type="VSeparator" parent="UI" unique_id=965102]
-layout_mode = 0
-offset_left = 239.0
-offset_top = 1.0
-offset_right = 243.0
-offset_bottom = 359.0
+[node name="HUD" type="CanvasLayer" parent="UI" unique_id=1600290941]
+unique_name_in_owner = true
+script = ExtResource("15_5xyti")
+
+[node name="ScoreLabels" type="Node" parent="UI/HUD" unique_id=1472260354]
+
+[node name="LockedAxies" type="Node" parent="UI/HUD" unique_id=171042815]

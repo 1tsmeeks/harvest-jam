@@ -7,7 +7,7 @@ extends Sprite2D
 var value: int
 var cardType: CardType
 var boardPosition: Vector2i
-enum CardType {Adder,Multiplier,Bust}
+enum CardType {Adder,Multiplier,Bust,Locked}
 
 func _ready() -> void:
 	atlas.atlas = preload("res://cards/Cards.png")
@@ -26,6 +26,12 @@ func _ready() -> void:
 	
 	animationPlayer.remove_animation_library("")
 	animationPlayer.add_animation_library("", lib)
+	for label in get_node("Value").get_children():
+		if cardType != CardType.Bust:
+			label.text = str(value)
+		else:
+			label.text = "!"
+	get_node("Value").hide()
 	
 func FlipCard(flipType: int):
 	match flipType:

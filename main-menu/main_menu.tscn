@@ -1,12 +1,27 @@
 [gd_scene format=3 uid="uid://bb15r1mjscm0b"]
 
+[ext_resource type="Texture2D" uid="uid://lqd3pmx0470m" path="res://main-menu/MenuButton.png" id="1_b2lmf"]
 [ext_resource type="Script" uid="uid://vx6fcsvyrxfg" path="res://main-menu/main_menu.gd" id="1_s1chp"]
+[ext_resource type="Texture2D" uid="uid://b747d4to2d0a6" path="res://main-menu/Title/Title.png" id="3_cj0nr"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_n3o0a"]
+content_margin_left = 32.0
+content_margin_right = 32.0
+texture = ExtResource("1_b2lmf")
+texture_margin_left = 17.0
+texture_margin_top = 9.0
+texture_margin_right = 17.0
+texture_margin_bottom = 9.0
+
+[sub_resource type="Theme" id="Theme_5xyti"]
+Button/styles/normal = SubResource("StyleBoxTexture_n3o0a")
 
 [node name="MainMenu" type="Control" unique_id=409300149]
 layout_mode = 3
 anchors_preset = 0
 offset_right = 640.0
 offset_bottom = 360.0
+theme = SubResource("Theme_5xyti")
 script = ExtResource("1_s1chp")
 
 [node name="ColorRect" type="ColorRect" parent="." unique_id=1556553385]
@@ -16,26 +31,27 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+color = Color(0.2509804, 0.2, 0.18431373, 1)
 
-[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=291292470]
-layout_mode = 1
-anchors_preset = -1
-anchor_left = 0.125
-anchor_top = 0.3888889
-anchor_right = 0.125
-anchor_bottom = 0.3888889
-offset_right = 40.0
-offset_bottom = 40.0
-metadata/_edit_use_anchors_ = true
+[node name="Title" type="TextureRect" parent="." unique_id=1208999675]
+layout_mode = 0
+offset_left = 25.0
+offset_top = 10.0
+offset_right = 345.0
+offset_bottom = 266.0
+texture = ExtResource("3_cj0nr")
 
-[node name="Title" type="TextureRect" parent="VBoxContainer" unique_id=1208999675]
+[node name="ButtonContainer" type="VBoxContainer" parent="." unique_id=331938001]
+layout_mode = 0
+offset_left = 115.0
+offset_top = 177.0
+offset_right = 213.0
+offset_bottom = 263.0
+
+[node name="PlayButton" type="Button" parent="ButtonContainer" unique_id=1341280895]
 layout_mode = 2
+text = "play"
 
-[node name="ButtonContainer" type="VBoxContainer" parent="VBoxContainer" unique_id=331938001]
+[node name="QuitButton" type="Button" parent="ButtonContainer" unique_id=1407992663]
 layout_mode = 2
-
-[node name="PlayButton" type="Button" parent="VBoxContainer/ButtonContainer" unique_id=1341280895]
-layout_mode = 2
-
-[node name="QuitButton" type="Button" parent="VBoxContainer/ButtonContainer" unique_id=1407992663]
-layout_mode = 2
+text = "Quit"

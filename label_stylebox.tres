@@ -1,0 +1,11 @@
+[gd_resource type="StyleBoxTexture" format=3 uid="uid://cxsri6ftg8c2c"]
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_ey2hg"]
+load_path = "res://.godot/imported/LabelBackground.png-fbc0c9040cd13fd7367848322926f407.ctex"
+
+[resource]
+texture = SubResource("CompressedTexture2D_ey2hg")
+texture_margin_left = 4.0
+texture_margin_top = 6.0
+texture_margin_right = 4.0
+texture_margin_bottom = 6.0

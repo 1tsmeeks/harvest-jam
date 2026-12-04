@@ -30,6 +30,7 @@ func _init() -> void:
 	# Build the internal UI hierarchy in code
 	vbox = VBoxContainer.new()
 	vbox.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	vbox.add_theme_constant_override("separation",-2)
 	add_child(vbox)
 
 
@@ -38,13 +39,17 @@ func _init() -> void:
 	_btn_plus.pressed.connect(func(): value += step)
 	vbox.add_child(_btn_plus)
 
+	var label_stylebox: StyleBoxTexture = preload("res://label_stylebox.tres")
 	_label = Label.new()
+	_label.add_theme_stylebox_override("normal",label_stylebox)
+	_label.custom_maximum_size = Vector2(16,16)
 	_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	_label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	vbox.add_child(_label)
 
-	labelBackground = Panel.new()
-	vbox.add_child(labelBackground)
-	labelBackground.add_child(_label)
+	#labelBackground = Panel.new()
+	#vbox.add_child(labelBackground)
+	#labelBackground.add_child(_label)
 
 	
 	_btn_minus = TextureButton.new()

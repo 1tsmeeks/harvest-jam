@@ -13,6 +13,7 @@
 [ext_resource type="Texture2D" uid="uid://dq7cyqhdu6jfh" path="res://main/UI/slotmachine/buttons/Spinbox/buttonUp.tres" id="5_qehw6"]
 [ext_resource type="Texture2D" uid="uid://c6i8c55auooo4" path="res://main/UI/slotmachine/buttons/hitbutton/SlotMachineButtonHover.png" id="6_037wm"]
 [ext_resource type="Texture2D" uid="uid://dl4sbbu5jq4kx" path="res://main/UI/slotmachine/buttons/Spinbox/buttonDown.tres" id="6_rrjgb"]
+[ext_resource type="StyleBox" uid="uid://cxsri6ftg8c2c" path="res://label_stylebox.tres" id="9_876rm"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_rrjgb"]
 shader = ExtResource("3_yvqxn")
@@ -30,7 +31,7 @@ shader_parameter/y_offset = 0.0
 layout_mode = 3
 anchors_preset = 0
 offset_right = 256.0
-offset_bottom = 256.0
+offset_bottom = 272.0
 script = ExtResource("1_mtswj")
 slots = [NodePath("Slots/SlotsContainer/HSlot"), NodePath("Slots/SlotsContainer/VSlot")]
 
@@ -39,13 +40,14 @@ layout_mode = 0
 offset_right = 40.0
 offset_bottom = 40.0
 texture = ExtResource("2_e5xqg")
+stretch_mode = 4
 
 [node name="Slots" type="Control" parent="." unique_id=1612705896]
 anchors_preset = 0
 offset_left = 77.0
-offset_top = 46.0
+offset_top = 57.0
 offset_right = 179.0
-offset_bottom = 96.0
+offset_bottom = 107.0
 
 [node name="SlotsContainer" type="HBoxContainer" parent="Slots" unique_id=226253107]
 layout_mode = 1
@@ -81,12 +83,13 @@ texture = ExtResource("3_s8iog")
 [node name="WallLockContainer" type="HBoxContainer" parent="." unique_id=19513574]
 layout_mode = 0
 offset_left = 66.0
-offset_top = 97.0
+offset_top = 109.0
 offset_right = 190.0
-offset_bottom = 137.0
+offset_bottom = 153.0
+theme_override_constants/separation = 8
 alignment = 1
 
-[node name="HMySpinBox" type="Range" parent="WallLockContainer" unique_id=894862566]
+[node name="HMySpinBox" type="Range" parent="WallLockContainer" unique_id=1469720814]
 unique_name_in_owner = false
 process_mode = 0
 process_priority = 0
@@ -153,11 +156,11 @@ accessibility_labeled_by_nodes = Array[NodePath]([])
 accessibility_flow_to_nodes = Array[NodePath]([])
 theme = null
 theme_type_variation = &""
-min_value = 0.0
-max_value = 100.0
+min_value = 1.0
+max_value = 7.0
 step = 1.0
 page = 0.0
-value = 0.0
+value = 1.0
 exp_edit = false
 rounded = false
 allow_greater = false
@@ -168,10 +171,15 @@ downTexture = ExtResource("6_rrjgb")
 metadata/_custom_type_script = "uid://bcrm7aqe074wu"
 
 [node name="LockCost" type="Label" parent="WallLockContainer" unique_id=1248393501]
+custom_minimum_size = Vector2(46, 0)
+custom_maximum_size = Vector2(64, 20)
 layout_mode = 2
-text = "100000"
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_styles/normal = ExtResource("9_876rm")
+horizontal_alignment = 1
+vertical_alignment = 1
 
-[node name="VMySpinBox" type="Range" parent="WallLockContainer" unique_id=1840023552]
+[node name="VMySpinBox" type="Range" parent="WallLockContainer" unique_id=165567486]
 unique_name_in_owner = false
 process_mode = 0
 process_priority = 0
@@ -238,11 +246,11 @@ accessibility_labeled_by_nodes = Array[NodePath]([])
 accessibility_flow_to_nodes = Array[NodePath]([])
 theme = null
 theme_type_variation = &""
-min_value = 0.0
-max_value = 100.0
+min_value = 1.0
+max_value = 5.0
 step = 1.0
 page = 0.0
-value = 0.0
+value = 1.0
 exp_edit = false
 rounded = false
 allow_greater = false
@@ -260,29 +268,30 @@ offset_bottom = 40.0
 [node name="HLockButton" type="TextureButton" parent="Buttons" unique_id=660503639]
 layout_mode = 0
 offset_left = 67.0
-offset_top = 132.0
+offset_top = 148.0
 offset_right = 99.0
-offset_bottom = 148.0
+offset_bottom = 164.0
 texture_normal = ExtResource("4_g63vw")
 
 [node name="HitButton" type="TextureButton" parent="Buttons" unique_id=895844859]
 layout_mode = 0
 offset_left = 96.0
-offset_top = 119.0
+offset_top = 135.0
 offset_right = 160.0
-offset_bottom = 159.0
+offset_bottom = 175.0
 texture_normal = ExtResource("4_we15m")
 texture_hover = ExtResource("6_037wm")
 
 [node name="VLockButton" type="TextureButton" parent="Buttons" unique_id=1003726249]
 layout_mode = 0
 offset_left = 158.0
-offset_top = 132.0
+offset_top = 148.0
 offset_right = 190.0
-offset_bottom = 148.0
+offset_bottom = 164.0
 texture_normal = ExtResource("4_g63vw")
 
 [node name="StandLever" type="TextureButton" parent="." unique_id=344060335]
+visible = false
 layout_mode = 0
 offset_left = 189.0
 offset_top = 39.0
@@ -292,6 +301,7 @@ texture_normal = ExtResource("3_037wm")
 texture_hover = ExtResource("3_x7tkb")
 
 [node name="Rolls" type="Label" parent="." unique_id=311029590]
+visible = false
 layout_mode = 0
 offset_left = 109.0
 offset_top = 11.0

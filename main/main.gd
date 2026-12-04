@@ -17,19 +17,19 @@ func _ready():
 	newGame()
 
 func newGame():
-	currentBalance = 0
+	currentBalance = 500
 	rounds = 1
 	
 	get_node("Board").initBoard()
 	roundStart()
 
 func roundStart():
-	var principle: int = 10
+	var principle: int = 500
 	var interestRate: float = 0.05
 	print("RoundStart")
 	turnsLeft = 3
-	lockedAxisCost = int(1 * pow(1 + interestRate,rounds)) # ` is the principle
-	blind = int(principle * pow(1 + interestRate,rounds))
+	lockedAxisCost = int(100 * pow(1 + interestRate,rounds - 1)) # 1 is the principle
+	blind = int(principle * pow(1 + interestRate,rounds - 1))
 	get_node("UI").onRoundStart()
 	turnStart()
 func roundEnd():
@@ -59,7 +59,7 @@ func turnEnd():
 	turnsLeft -= 1
 	get_node("UI").onTurnEnd()
 	await get_node("Board").onTurnEnd()
-	if turnsLeft <= 0:
+	if turnsLeft <= 0 || currentRoundEarnings > blind:
 		roundEnd()
 	else:
 		turnStart()
@@ -89,6 +89,8 @@ func onAxisLocked(axis: bool, index: int):
 	if !lockedAxis[int(axis)].has(index):
 		lockedAxis[int(axis)].append(index)
 		blind += lockedAxisCost
+		get_node("Board").onAxisLocked(axis,index)
+
 
 func gameOver():
 	print("Game Over")
