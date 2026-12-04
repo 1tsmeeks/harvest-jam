@@ -15,6 +15,11 @@
 [ext_resource type="Texture2D" uid="uid://c15pkd16fpdo8" path="res://main/UI/RoundInfoPanel/CurrentRoundThingy/x.png" id="12_4hmqs"]
 [ext_resource type="LabelSettings" uid="uid://dli1msapnf2fg" path="res://main/UI/RoundInfoPanel/new_label_settings.tres" id="13_73k8k"]
 [ext_resource type="Script" uid="uid://bbbcva4fhqxku" path="res://main/hud.gd" id="15_5xyti"]
+[ext_resource type="Script" uid="uid://de6m3nhi85awd" path="res://main/UI/game-over/game_over.gd" id="16_n3o0a"]
+[ext_resource type="Texture2D" uid="uid://lqd3pmx0470m" path="res://main-menu/MenuButton.png" id="16_s758e"]
+
+[sub_resource type="PlaceholderTexture2D" id="PlaceholderTexture2D_5xyti"]
+size = Vector2(16, 16)
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_73k8k"]
 texture = ExtResource("10_na0o7")
@@ -29,6 +34,18 @@ texture_margin_left = 4.0
 texture_margin_top = 6.0
 texture_margin_right = 4.0
 texture_margin_bottom = 6.0
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_n3o0a"]
+content_margin_left = 32.0
+content_margin_right = 32.0
+texture = ExtResource("16_s758e")
+texture_margin_left = 17.0
+texture_margin_top = 9.0
+texture_margin_right = 17.0
+texture_margin_bottom = 9.0
+
+[sub_resource type="Theme" id="Theme_4hmqs"]
+Button/styles/normal = SubResource("StyleBoxTexture_n3o0a")
 
 [node name="Main" type="Node2D" unique_id=1581299732]
 script = ExtResource("1_xwkvk")
@@ -68,22 +85,22 @@ region_rect = Rect2(0, 0, 224, 240)
 [node name="CardStacks" type="Node2D" parent="Board" unique_id=36704719]
 
 [node name="CurrentCards" type="Sprite2D" parent="Board/CardStacks" unique_id=1583475656]
-position = Vector2(-39, 31)
+position = Vector2(-86, -7)
 texture = ExtResource("4_kfbq2")
 offset = Vector2(1, 1)
 
 [node name="ExhaustCards" type="Sprite2D" parent="Board/CardStacks" unique_id=1680556777]
-position = Vector2(233, 180)
+position = Vector2(232, 161)
 texture = ExtResource("4_kfbq2")
 offset = Vector2(1, 1)
 
 [node name="MultiplierCards" type="Sprite2D" parent="Board/CardStacks" unique_id=163818914]
-position = Vector2(232, 107)
+position = Vector2(232, 101)
 texture = ExtResource("4_kfbq2")
 offset = Vector2(1, 1)
 
 [node name="BustCards" type="Sprite2D" parent="Board/CardStacks" unique_id=406526526]
-position = Vector2(229, 43)
+position = Vector2(231, 43)
 texture = ExtResource("4_kfbq2")
 offset = Vector2(1, 1)
 
@@ -93,6 +110,16 @@ anchors_preset = 0
 offset_right = 638.0
 offset_bottom = 362.0
 script = ExtResource("3_c651c")
+
+[node name="HomeButton" type="TextureButton" parent="UI" unique_id=536405921]
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -40.0
+offset_bottom = 40.0
+grow_horizontal = 0
+texture_normal = SubResource("PlaceholderTexture2D_5xyti")
 
 [node name="InfoPanel" type="TextureRect" parent="UI" unique_id=737954940]
 layout_mode = 0
@@ -213,3 +240,33 @@ script = ExtResource("15_5xyti")
 [node name="ScoreLabels" type="Node" parent="UI/HUD" unique_id=1472260354]
 
 [node name="LockedAxies" type="Node" parent="UI/HUD" unique_id=171042815]
+
+[node name="GameOver" type="Control" parent="UI" unique_id=2046066485]
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+theme = SubResource("Theme_4hmqs")
+script = ExtResource("16_n3o0a")
+
+[node name="GameOver" type="Label" parent="UI/GameOver" unique_id=1435064511]
+layout_mode = 0
+offset_top = 31.0
+offset_right = 121.0
+offset_bottom = 54.0
+text = "GameOver"
+
+[node name="NinePatchRect" type="PanelContainer" parent="UI/GameOver" unique_id=582509895]
+layout_mode = 0
+offset_right = 121.0
+offset_bottom = 86.0
+
+[node name="VBoxContainer" type="VBoxContainer" parent="UI/GameOver/NinePatchRect" unique_id=960961466]
+layout_mode = 2
+
+[node name="Restart" type="Button" parent="UI/GameOver/NinePatchRect/VBoxContainer" unique_id=1780179060]
+layout_mode = 2
+text = "Restart"
+
+[node name="Home" type="Button" parent="UI/GameOver/NinePatchRect/VBoxContainer" unique_id=684972794]
+layout_mode = 2
+text = "Home"

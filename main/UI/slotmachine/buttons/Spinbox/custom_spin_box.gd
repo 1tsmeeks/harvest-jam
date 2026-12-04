@@ -20,6 +20,13 @@ extends Range
 		return panelBackground
 	set(value):
 		panelBackground = value
+@export var vboxSeperation: int:
+	get:
+		return vbox.get_theme_constant("separation")
+	set(value):
+		vboxSeperation = value
+		vbox.add_theme_constant_override("separation",value)
+
 var vbox: VBoxContainer
 var _btn_minus: TextureButton
 var _label: Label
@@ -41,6 +48,7 @@ func _init() -> void:
 
 	var label_stylebox: StyleBoxTexture = preload("res://label_stylebox.tres")
 	_label = Label.new()
+	_label.add_theme_color_override("color",Color8(64,51,47,255))
 	_label.add_theme_stylebox_override("normal",label_stylebox)
 	_label.custom_maximum_size = Vector2(16,16)
 	_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER

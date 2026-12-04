@@ -216,11 +216,21 @@ func onTurnStart():
 	setUpCurrentCards()
 	return
 func onTurnEnd():
+	for card in lockCards:
+		card.FlipCard(-1)
+		await get_tree().create_timer(0.05).timeout
 	var cardtween: Tween = create_tween()
 	cardtween.set_parallel()
 	for i in currentCards.size():
-		cardtween.tween_property(currentCards[i],"position",get_node("CardStacks/ExhaustCards").position,0.3).set_delay(i * 0.15)
+		cardtween.tween_property(currentCards[i],"position",get_node("CardStacks/ExhaustCards").position,0.3).set_delay(i * 0.05)
+	cardtween.set_parallel()
+	for i in lockCards.size():
+		cardtween.tween_property(lockCards[i],"position",get_node("CardStacks/ExhaustCards").position,0.3).set_delay(i * 0.05)
+
 	await cardtween.finished
+	for card in lockCards:
+			card.queue_free()
+	lockCards.clear()
 	for card in currentCards:
 		card.queue_free()
 	currentCards.clear()

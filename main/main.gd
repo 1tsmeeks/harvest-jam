@@ -45,6 +45,7 @@ func onHit():
 	if rolls < 5:
 		rolls += 1
 		get_node("Board").onHit()
+		get_node("UI").onHit()
 		
 func turnStart():
 	rolls = 1
@@ -83,12 +84,15 @@ func onStand():
 		else: 
 			currentBalance += turnEarnings
 			currentRoundEarnings += turnEarnings
+		get_node("UI").onRoll(rolls - (i + 1))
 	await turnEnd()
 
 func onAxisLocked(axis: bool, index: int):
-	if !lockedAxis[int(axis)].has(index):
+	if !lockedAxis[int(axis)].has(index) && currentBalance >= lockedAxisCost:
 		lockedAxis[int(axis)].append(index)
 		blind += lockedAxisCost
+		currentBalance -= lockedAxisCost
+		get_node("%CurrentBalance").text = str(currentBalance)
 		get_node("Board").onAxisLocked(axis,index)
 
 

@@ -1,6 +1,7 @@
 extends Control
 
-
+func _ready():
+	get_node("HomeButton").pressed.connect(func(): SceneManager.changeScene("res://main-menu/main_menu.tscn"))
 func onRoundStart():
 	var main: Main = get_parent()
 	get_node("InfoPanel/BlindProgressBar").max_value = main.blind
@@ -17,5 +18,12 @@ func onTurnStart():
 	get_node("%CurrentRoundContainer/Multiplier").text = "0"
 func onTurnEnd():
 	var main: Main = get_parent()
-	get_node("InfoPanel/BlindProgressBar").value = main.currentRoundEarnings
+	var tween = create_tween()
+	tween.tween_property(get_node("InfoPanel/BlindProgressBar"),"value", main.currentRoundEarnings,2).set_ease(Tween.EASE_OUT)
+	#get_node("InfoPanel/BlindProgressBar").value = main.currentRoundEarnings
 	get_node("%CurrentRoundEarnings").text = str(main.currentRoundEarnings)
+func onHit():
+	var main: Main = get_parent()
+	get_node("SlotMachine/Rolls").text = str(main.rolls)
+func onRoll(rollsleft: int):
+	get_node("SlotMachine/Rolls").text = str(rollsleft)

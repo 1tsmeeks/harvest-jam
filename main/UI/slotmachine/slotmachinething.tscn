@@ -13,7 +13,6 @@
 [ext_resource type="Texture2D" uid="uid://dq7cyqhdu6jfh" path="res://main/UI/slotmachine/buttons/Spinbox/buttonUp.tres" id="5_qehw6"]
 [ext_resource type="Texture2D" uid="uid://c6i8c55auooo4" path="res://main/UI/slotmachine/buttons/hitbutton/SlotMachineButtonHover.png" id="6_037wm"]
 [ext_resource type="Texture2D" uid="uid://dl4sbbu5jq4kx" path="res://main/UI/slotmachine/buttons/Spinbox/buttonDown.tres" id="6_rrjgb"]
-[ext_resource type="StyleBox" uid="uid://cxsri6ftg8c2c" path="res://label_stylebox.tres" id="9_876rm"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_rrjgb"]
 shader = ExtResource("3_yvqxn")
@@ -26,6 +25,19 @@ shader = ExtResource("3_yvqxn")
 shader_parameter/tex = ExtResource("4_876rm")
 shader_parameter/n_rows = 6.0
 shader_parameter/y_offset = 0.0
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_yvqxn"]
+load_path = "res://.godot/imported/LabelBackground.png-fbc0c9040cd13fd7367848322926f407.ctex"
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_pg8n5"]
+texture = SubResource("CompressedTexture2D_yvqxn")
+texture_margin_left = 2.0
+texture_margin_top = 2.0
+texture_margin_right = 2.0
+texture_margin_bottom = 2.0
+
+[sub_resource type="LabelSettings" id="LabelSettings_yvqxn"]
+font_color = Color(0.25882354, 0.2, 0.18431373, 1)
 
 [node name="SlotMachine" type="Control" unique_id=1791308503 node_paths=PackedStringArray("slots")]
 layout_mode = 3
@@ -168,14 +180,15 @@ allow_lesser = false
 script = ExtResource("4_qehw6")
 upTexture = ExtResource("5_qehw6")
 downTexture = ExtResource("6_rrjgb")
+vboxSeperation = -12
 metadata/_custom_type_script = "uid://bcrm7aqe074wu"
 
-[node name="LockCost" type="Label" parent="WallLockContainer" unique_id=1248393501]
-custom_minimum_size = Vector2(46, 0)
-custom_maximum_size = Vector2(64, 20)
+[node name="LockCost" type="Label" parent="WallLockContainer" unique_id=1798363501]
+custom_minimum_size = Vector2(48, 16)
+custom_maximum_size = Vector2(48, 32)
 layout_mode = 2
-theme_override_colors/font_color = Color(0, 0, 0, 1)
-theme_override_styles/normal = ExtResource("9_876rm")
+theme_override_colors/font_color = Color(0.2509804, 0.2, 0.18431373, 1)
+theme_override_styles/normal = SubResource("StyleBoxTexture_pg8n5")
 horizontal_alignment = 1
 vertical_alignment = 1
 
@@ -258,6 +271,7 @@ allow_lesser = false
 script = ExtResource("4_qehw6")
 upTexture = ExtResource("5_qehw6")
 downTexture = ExtResource("6_rrjgb")
+vboxSeperation = -12
 metadata/_custom_type_script = "uid://bcrm7aqe074wu"
 
 [node name="Buttons" type="Control" parent="." unique_id=1343884339]
@@ -291,7 +305,6 @@ offset_bottom = 164.0
 texture_normal = ExtResource("4_g63vw")
 
 [node name="StandLever" type="TextureButton" parent="." unique_id=344060335]
-visible = false
 layout_mode = 0
 offset_left = 189.0
 offset_top = 39.0
@@ -301,9 +314,11 @@ texture_normal = ExtResource("3_037wm")
 texture_hover = ExtResource("3_x7tkb")
 
 [node name="Rolls" type="Label" parent="." unique_id=311029590]
-visible = false
 layout_mode = 0
 offset_left = 109.0
-offset_top = 11.0
+offset_top = 26.0
 offset_right = 149.0
-offset_bottom = 34.0
+offset_bottom = 49.0
+text = "1"
+label_settings = SubResource("LabelSettings_yvqxn")
+horizontal_alignment = 1
